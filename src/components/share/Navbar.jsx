@@ -1,9 +1,10 @@
 import React from "react";
 import { FaPaw } from "react-icons/fa";
+import { useAuth } from "../../hooks/UseAuth";
 
-const Navbar = ({ isLoggedIn }) => {
+const Navbar = () => {
+  const { user: isLoggedIn } = useAuth();
 
-    isLoggedIn = false
   return (
     <div className="navbar bg-base-100 shadow-md sticky top-0 z-50">
       {/* Mobile menu button */}
@@ -83,16 +84,10 @@ const Navbar = ({ isLoggedIn }) => {
       <div className="navbar-end gap-4">
         {!isLoggedIn ? (
           <div className="hidden lg:flex gap-2">
-            <a
-              href="/login"
-              className="btn btn-outline btn-primary btn-sm"
-            >
+            <a href="/login" className="btn btn-outline btn-primary btn-sm">
               Login
             </a>
-            <a
-              href="/register"
-              className="btn btn-primary btn-sm"
-            >
+            <a href="/register" className="btn btn-primary btn-sm">
               Register
             </a>
           </div>

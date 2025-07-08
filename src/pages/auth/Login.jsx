@@ -1,7 +1,44 @@
 import React from "react";
 import { FaPaw, FaGoogle, FaGithub } from "react-icons/fa";
+import { useAuth } from "../../hooks/UseAuth";
+import { toast } from "react-toastify";
+import { GoogleAuthProvider, signInWithPopup } from "firebase/auth";
+import { auth } from "../../firebaseConfig/firebaseConfig";
+import { useLocation, useNavigate } from "react-router";
 
 const LoginPage = () => {
+  const { userLogin } = useAuth();
+  const googleProvider = new GoogleAuthProvider();
+  const location = useLocation();
+  const navigate = useNavigate();
+
+  const LoginHandler = (e) => {
+    e.preventDefault();
+
+    const form = e.target;
+    const formData = new FormData(form);
+    const email = formData.get("email");
+    const password = formData.get("password");
+
+    userLogin(email, password)
+      .then(() => {
+        toast.success("Login successful");
+        navigate(location.state?.from || "/");
+      })
+      .catch((err) => {
+        toast.error(err.message);
+      });
+  };
+  const handleGoogleLogin = () => {
+    signInWithPopup(auth, googleProvider)
+      .then(() => {
+        toast.success("Google login successful!");
+        navigate(location.state?.from || "/");
+      })
+      .catch((error) => {
+        toast.error(error.message);
+      });
+  };
   return (
     <div className="min-h-screen bg-gradient-to-br from-primary/10 to-secondary/10 flex items-center justify-center p-4">
       <div className="bg-white rounded-xl shadow-lg p-8 w-full max-w-md">
@@ -19,7 +56,10 @@ const LoginPage = () => {
 
         {/* Social Login Buttons */}
         <div className="flex flex-col gap-3 mb-6">
-          <button className="btn btn-outline gap-2">
+          <button
+            className="btn btn-outline gap-2 cursor-pointer"
+            onClick={handleGoogleLogin}
+          >
             <FaGoogle className="text-lg" />
             Continue with Google
           </button>
@@ -33,13 +73,14 @@ const LoginPage = () => {
         <div className="divider mb-6">OR</div>
 
         {/* Login Form */}
-        <form className="space-y-4">
+        <form onSubmit={LoginHandler} className="space-y-4">
           <div className="form-control">
             <label className="label">
               <span className="label-text">Email</span>
             </label>
             <input
               type="email"
+              name="email"
               placeholder="Enter your email"
               className="input input-bordered w-full"
               required
@@ -52,6 +93,7 @@ const LoginPage = () => {
             </label>
             <input
               type="password"
+              name="password"
               placeholder="Enter your password"
               className="input input-bordered w-full"
               required

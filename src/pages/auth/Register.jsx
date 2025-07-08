@@ -1,3 +1,4 @@
+import axios from "axios";
 import React, { useState } from "react";
 import { useForm } from "react-hook-form";
 import {
@@ -8,6 +9,10 @@ import {
   FaEye,
   FaEyeSlash,
 } from "react-icons/fa";
+import { useAuth } from "../../hooks/UseAuth";
+import { GoogleAuthProvider, signInWithPopup, updateProfile } from "firebase/auth";
+import { toast } from "react-toastify";
+import { auth } from "../../firebaseConfig/firebaseConfig";
 
 
 const RegisterPage = () => {
@@ -18,20 +23,52 @@ const RegisterPage = () => {
     formState: { errors },
   } = useForm()
   const [showPassword, setShowPassword] = useState(false);
-  const [profileImage, setProfileImage] = useState(null);
+  const [Image, setImage] = useState(null);
+  const {userRegister} =  useAuth()
+  const googleProvider = new GoogleAuthProvider();
+  
 
   const onSubmit = data =>{
    const email = data.email
    const password = data.password
+   const name = data.name
+   userRegister(email,password).then((userCredential)=>{
+     updateProfile(userCredential.user,{
+      displayName: name,
+      photoURL: Image
+     }).then(()=>{
+      
+      toast.success("user Register successfull")
+     })
+   }).catch((err)=>{
+    toast.error(err.message)
+   })
 
   }
+  const handleGoogleLogin = () => {
+  signInWithPopup(auth, googleProvider)
+    .then(result => {
+      toast.success("Google login successful!");
+    })
+    .catch(error => {
+      toast.error(error.message);
+    });
+};
 
-  const handleImageChange = (e) => {
-    const file = e.target.files[0];
-    if (file) {
-      setProfileImage(URL.createObjectURL(file));
-    }
+  const imageHandler = async (e) => {
+    const image = e.target.files[0];
+    const formData = new FormData();
+    formData.append("image", image);
+    const res = await axios.post(
+      `https://api.imgbb.com/1/upload?expiration=600&key=${
+        import.meta.env.VITE_IMAGE_SECRATEKEY
+      }`,
+      formData
+    );
+
+    setImage(res.data.data.url);
   };
+  console.log(Image)
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-primary/10 to-secondary/10 flex items-center justify-center p-4">
@@ -50,7 +87,7 @@ const RegisterPage = () => {
 
         {/* Social Register Buttons */}
         <div className="flex flex-col gap-3 mb-6">
-          <button className="btn btn-outline gap-2">
+        <button className="btn btn-outline gap-2 cursor-pointer" onClick={handleGoogleLogin}>
             <FaGoogle className="text-lg" />
             Continue with Google
           </button>
@@ -75,6 +112,7 @@ const RegisterPage = () => {
               className="input input-bordered w-full"
               {...register('name',{required:true})}
             />
+            {errors.name?.type === 'required' && <p className="label-text-alt text-error mt-1">Name is Require</p>}
           </div>
           <div className="form-control">
             <label className="label">
@@ -84,6 +122,7 @@ const RegisterPage = () => {
               type="file"
               className="input input-bordered w-full"
               required
+              onChange={imageHandler}
             />
           </div>
 
@@ -97,6 +136,7 @@ const RegisterPage = () => {
               className="input input-bordered w-full"
               {...register('email',{required:true})}
             />
+             {errors.email?.type === 'required' && <p className="label-text-alt text-error mt-1">Email is Require</p>}
           </div>
 
           <div className="form-control">
@@ -110,6 +150,7 @@ const RegisterPage = () => {
                 className="input input-bordered w-full pr-10"
                {...register('password',{required:true,minLength:6})}
               />
+               {errors.password?.type === 'required' && <p className="label-text-alt text-error mt-1">password is Require</p>}
               <button
                 type="button"
                 className="absolute right-3 top-3 text-gray-500"
