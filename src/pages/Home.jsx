@@ -1,9 +1,10 @@
 import React from 'react';
+import BannerSlider from '../components/HeroBanner';
 
 const Home = () => {
     return (
         <div>
-            this is home page
+           <BannerSlider></BannerSlider>
         </div>
     );
 };

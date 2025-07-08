@@ -1,9 +1,25 @@
 import React from "react";
 import { FaPaw } from "react-icons/fa";
 import { useAuth } from "../../hooks/UseAuth";
+import { auth } from "../../firebaseConfig/firebaseConfig";
+import { toast } from "react-toastify";
+import { useNavigate } from "react-router";
 
 const Navbar = () => {
-  const { user: isLoggedIn } = useAuth();
+  const { user: isLoggedIn, userLogOut } = useAuth();
+  const navigate = useNavigate()
+
+  const logoutHandler = () => {
+    userLogOut()
+      .then(() => {
+        toast.success("Logout successful");
+        navigate("/login")
+
+      })
+      .catch((err) => {
+        toast.error(err.message);
+      });
+  };
 
   return (
     <div className="navbar bg-base-100 shadow-md sticky top-0 z-50">
@@ -110,7 +126,9 @@ const Navbar = () => {
                 <a href="/dashboard">Dashboard</a>
               </li>
               <li>
-                <a href="/logout">Logout</a>
+                <button onClick={logoutHandler} href="/logout">
+                  Logout
+                </button>
               </li>
             </ul>
           </div>
