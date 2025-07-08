@@ -3,7 +3,7 @@ import { FaPaw } from "react-icons/fa";
 
 const Navbar = ({ isLoggedIn }) => {
 
-    isLoggedIn = true
+    isLoggedIn = false
   return (
     <div className="navbar bg-base-100 shadow-md sticky top-0 z-50">
       {/* Mobile menu button */}
