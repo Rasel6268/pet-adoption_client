@@ -1,9 +1,10 @@
 import React from 'react';
+import AdminStats from '../components/Admin/AdminStats';
 
 const Dashboard = () => {
     return (
         <div>
-            <h1>this is dasboard</h1>
+            <AdminStats></AdminStats>
         </div>
     );
 };
