@@ -32,9 +32,10 @@ const RegisterPage = () => {
   const { userRegister } = useAuth();
   const googleProvider = new GoogleAuthProvider();
   const navigate = useNavigate();
+  const axiosInstance = UseAxios();
 
   const onSubmit = (data) => {
-    const axiosInstance = UseAxios();
+    
     const email = data.email;
     const password = data.password;
     const name = data.name;
@@ -61,23 +62,27 @@ const RegisterPage = () => {
       });
   };
   const handleGoogleLogin = () => {
-    signInWithPopup(auth, googleProvider)
-      .then((result) => {
-        const user = result.user;
-        const userInfo = {
-          name: user.displayName,
-          email: user.email,
-          role: "user",
-        };
-        axiosInstance.post("/user_store", userInfo).then(() => {
-          navigate("/");
-          toast.success("Google login successful!");
-        });
-      })
-      .catch((error) => {
-        toast.error(error.message);
-      });
-  };
+ 
+  signInWithPopup(auth, googleProvider)
+    .then((result) => {
+      const user = result.user;
+      const userInfo = {
+        name: user.displayName,
+        email: user.email,
+        role: "user",
+        created_at: new Date().toISOString()
+      };
+      return axiosInstance.post("/user_store", userInfo);
+    })
+    .then(() => {
+      navigate("/");
+      toast.success("Google login successful!");
+    })
+    .catch((error) => {
+      toast.error(error.message);
+    })
+    
+};
 
   const imageHandler = async (e) => {
     const image = e.target.files[0];
@@ -92,7 +97,7 @@ const RegisterPage = () => {
 
     setImage(res.data.data.url);
   };
-  console.log(Image);
+  
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-primary/10 to-secondary/10 flex items-center justify-center p-4">
