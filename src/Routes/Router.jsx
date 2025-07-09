@@ -5,6 +5,7 @@ import LoginPage from "../pages/auth/Login";
 import RegisterPage from "../pages/auth/Register";
 import DashboardLayout from "../layouts/DashboardLayout";
 import Dashboard from "../pages/Dashboard";
+import PetForm from "../pages/PetForm";
 
 export const router = createBrowserRouter([{
     path:"/",
@@ -31,7 +32,12 @@ export const router = createBrowserRouter([{
     children: [
         {
             path:'/dashboard',
-            element: <Dashboard></Dashboard>
+            element: <Dashboard></Dashboard>,
+           
+        },
+        {
+             path:"/dashboard/addpet",
+             element: <PetForm></PetForm>
         }
     ]
 }
