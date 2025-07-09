@@ -3,6 +3,9 @@ import BannerSlider from '../components/HeroBanner';
 import PetsCategory from '../components/PetsCategory';
 import AdoptionCTA from '../components/AdoptionCTA';
 import AboutUs from '../components/AboutUs';
+import SuccessStories from '../components/SuccessStories';
+import AdoptionGuide from '../components/AdoptionGuide';
+import Footer from '../components/Footer';
 
 const Home = () => {
     return (
@@ -11,6 +14,9 @@ const Home = () => {
            <PetsCategory></PetsCategory>
            <AdoptionCTA></AdoptionCTA>
            <AboutUs></AboutUs>
+           <SuccessStories></SuccessStories>
+           <AdoptionGuide></AdoptionGuide>
+           <Footer></Footer>
         </div>
     );
 };

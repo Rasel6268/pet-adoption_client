@@ -3,6 +3,8 @@ import MainLayout from "../layouts/MainLayout";
 import Home from "../pages/Home";
 import LoginPage from "../pages/auth/Login";
 import RegisterPage from "../pages/auth/Register";
+import DashboardLayout from "../layouts/DashboardLayout";
+import Dashboard from "../pages/Dashboard";
 
 export const router = createBrowserRouter([{
     path:"/",
@@ -22,4 +24,15 @@ export const router = createBrowserRouter([{
         }
     ]
 
-}])
+},
+{
+    path:"/",
+    element: <DashboardLayout></DashboardLayout>,
+    children: [
+        {
+            path:'/dashboard',
+            element: <Dashboard></Dashboard>
+        }
+    ]
+}
+])

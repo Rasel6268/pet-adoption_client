@@ -10,50 +10,74 @@ import {
   FaEyeSlash,
 } from "react-icons/fa";
 import { useAuth } from "../../hooks/UseAuth";
-import { GoogleAuthProvider, signInWithPopup, updateProfile } from "firebase/auth";
+import {
+  GoogleAuthProvider,
+  signInWithPopup,
+  updateProfile,
+} from "firebase/auth";
 import { toast } from "react-toastify";
 import { auth } from "../../firebaseConfig/firebaseConfig";
-
+import UseAxios from "../../hooks/UseAxios";
+import { useNavigate } from "react-router";
 
 const RegisterPage = () => {
-    const {
+  const {
     register,
     handleSubmit,
     watch,
     formState: { errors },
-  } = useForm()
+  } = useForm();
   const [showPassword, setShowPassword] = useState(false);
   const [Image, setImage] = useState(null);
-  const {userRegister} =  useAuth()
+  const { userRegister } = useAuth();
   const googleProvider = new GoogleAuthProvider();
-  
+  const navigate = useNavigate();
 
-  const onSubmit = data =>{
-   const email = data.email
-   const password = data.password
-   const name = data.name
-   userRegister(email,password).then((userCredential)=>{
-     updateProfile(userCredential.user,{
-      displayName: name,
-      photoURL: Image
-     }).then(()=>{
-      
-      toast.success("user Register successfull")
-     })
-   }).catch((err)=>{
-    toast.error(err.message)
-   })
-
-  }
+  const onSubmit = (data) => {
+    const axiosInstance = UseAxios();
+    const email = data.email;
+    const password = data.password;
+    const name = data.name;
+    const userInfo = {
+      name,
+      email,
+      role: "user",
+      created_at: new Date().toISOString(),
+    };
+    userRegister(email, password)
+      .then((userCredential) => {
+        updateProfile(userCredential.user, {
+          displayName: name,
+          photoURL: Image,
+        }).then(() => {
+          axiosInstance.post("/user_store", userInfo).then((result) => {
+            navigate("/");
+            toast.success("user Register successfull");
+          });
+        });
+      })
+      .catch((err) => {
+        toast.error(err.message);
+      });
+  };
   const handleGoogleLogin = () => {
-  signInWithPopup(auth, googleProvider)
-    .then(result => {
-      toast.success("Google login successful!");
-    })
-    .catch(error => {
-      toast.error(error.message);
-    });
-};
+    signInWithPopup(auth, googleProvider)
+      .then((result) => {
+        const user = result.user;
+        const userInfo = {
+          name: user.displayName,
+          email: user.email,
+          role: "user",
+        };
+        axiosInstance.post("/user_store", userInfo).then(() => {
+          navigate("/");
+          toast.success("Google login successful!");
+        });
+      })
+      .catch((error) => {
+        toast.error(error.message);
+      });
+  };
 
   const imageHandler = async (e) => {
     const image = e.target.files[0];
@@ -68,7 +92,7 @@ const RegisterPage = () => {
 
     setImage(res.data.data.url);
   };
-  console.log(Image)
+  console.log(Image);
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-primary/10 to-secondary/10 flex items-center justify-center p-4">
@@ -87,7 +111,10 @@ const RegisterPage = () => {
 
         {/* Social Register Buttons */}
         <div className="flex flex-col gap-3 mb-6">
-        <button className="btn btn-outline gap-2 cursor-pointer" onClick={handleGoogleLogin}>
+          <button
+            className="btn btn-outline gap-2 cursor-pointer"
+            onClick={handleGoogleLogin}
+          >
             <FaGoogle className="text-lg" />
             Continue with Google
           </button>
@@ -110,9 +137,11 @@ const RegisterPage = () => {
               type="text"
               placeholder="Enter your full name"
               className="input input-bordered w-full"
-              {...register('name',{required:true})}
+              {...register("name", { required: true })}
             />
-            {errors.name?.type === 'required' && <p className="label-text-alt text-error mt-1">Name is Require</p>}
+            {errors.name?.type === "required" && (
+              <p className="label-text-alt text-error mt-1">Name is Require</p>
+            )}
           </div>
           <div className="form-control">
             <label className="label">
@@ -134,9 +163,11 @@ const RegisterPage = () => {
               type="email"
               placeholder="Enter your email"
               className="input input-bordered w-full"
-              {...register('email',{required:true})}
+              {...register("email", { required: true })}
             />
-             {errors.email?.type === 'required' && <p className="label-text-alt text-error mt-1">Email is Require</p>}
+            {errors.email?.type === "required" && (
+              <p className="label-text-alt text-error mt-1">Email is Require</p>
+            )}
           </div>
 
           <div className="form-control">
@@ -148,9 +179,13 @@ const RegisterPage = () => {
                 type={showPassword ? "text" : "password"}
                 placeholder="Enter your password"
                 className="input input-bordered w-full pr-10"
-               {...register('password',{required:true,minLength:6})}
+                {...register("password", { required: true, minLength: 6 })}
               />
-               {errors.password?.type === 'required' && <p className="label-text-alt text-error mt-1">password is Require</p>}
+              {errors.password?.type === "required" && (
+                <p className="label-text-alt text-error mt-1">
+                  password is Require
+                </p>
+              )}
               <button
                 type="button"
                 className="absolute right-3 top-3 text-gray-500"
