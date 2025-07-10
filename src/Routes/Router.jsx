@@ -6,6 +6,11 @@ import RegisterPage from "../pages/auth/Register";
 import DashboardLayout from "../layouts/DashboardLayout";
 import Dashboard from "../pages/Dashboard";
 import PetForm from "../pages/PetForm";
+import PetAdoptionTable from "../pages/Mypets";
+import CreateDonation from "../pages/CreateDonation";
+import MyDonationCampaigns from "../pages/MyDonationCampaigns";
+import Allpet from "../pages/Allpet";
+import PetDetails from "../pages/petDetails";
 
 export const router = createBrowserRouter([{
     path:"/",
@@ -22,6 +27,14 @@ export const router = createBrowserRouter([{
         {
             path:"/register",
             element: <RegisterPage></RegisterPage>
+        },
+        {
+            path:'/pets',
+            element: <Allpet></Allpet>
+        },
+        {
+            path:'/pet_details/:id',
+            element: <PetDetails></PetDetails>
         }
     ]
 
@@ -38,6 +51,18 @@ export const router = createBrowserRouter([{
         {
              path:"/dashboard/addpet",
              element: <PetForm></PetForm>
+        },
+        {
+            path:'dashboard/mypet',
+            element: <PetAdoptionTable></PetAdoptionTable>
+        },
+        {
+            path:'/dashboard/createDonation',
+            element:<CreateDonation></CreateDonation>
+        },
+        {
+            path:'/dashboard/mydonationcampaign',
+            element:<MyDonationCampaigns></MyDonationCampaigns>
         }
     ]
 }

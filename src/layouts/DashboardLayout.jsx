@@ -31,8 +31,8 @@ const DashboardLayout = () => {
       name: 'Donations',
       icon: <FiDollarSign />,
       subItems: [
-        { name: 'Create Campaign', icon: <FiPlus />, path: '/dashboard/create_donation_Campaign' },
-        { name: 'My Campaigns', icon: <FiList />, path: '/dashboard/myCampaign' },
+        { name: 'Create Campaign', icon: <FiPlus />, path: '/dashboard/createDonation' },
+        { name: 'My Campaigns', icon: <FiList />, path: '/dashboard/mydonationcampaign' },
       ],
     },
     { name: 'My Donations', icon: <FiCreditCard />, path: '/dashboard/mydonation' },
