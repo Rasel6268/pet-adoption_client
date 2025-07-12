@@ -32,6 +32,7 @@ const PetDetails = () => {
         phoneNumber: formData.get('phoneNumber'),
         address: formData.get('address'),
         adoptionDate: new Date().toISOString(),
+        petOwner: pet.addedBy
     };
     axiosSecure.post('/adoption_requests', adoptionData)
     .then(res => {

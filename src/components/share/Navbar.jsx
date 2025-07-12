@@ -3,7 +3,7 @@ import { FaPaw } from "react-icons/fa";
 import { useAuth } from "../../hooks/UseAuth";
 import { auth } from "../../firebaseConfig/firebaseConfig";
 import { toast } from "react-toastify";
-import { useNavigate } from "react-router";
+import { Link, useNavigate } from "react-router";
 
 const Navbar = () => {
   const { user: isLoggedIn, userLogOut } = useAuth();
@@ -53,7 +53,7 @@ const Navbar = () => {
               <a href="/pets">Pet Listing</a>
             </li>
             <li>
-              <a href="/campaigns">Donation Campaigns</a>
+              <a href="/alldonationcampaign">Donation Campaigns</a>
             </li>
             {!isLoggedIn && (
               <>
@@ -89,9 +89,9 @@ const Navbar = () => {
             </a>
           </li>
           <li>
-            <a href="/campaigns" className="font-medium hover:text-primary">
+            <Link to="/alldonationcampaign" className="font-medium hover:text-primary">
               Donation Campaigns
-            </a>
+            </Link>
           </li>
         </ul>
       </div>

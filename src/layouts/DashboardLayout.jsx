@@ -18,6 +18,7 @@ const DashboardLayout = () => {
   };
 
   const navItems = [
+     { name: 'Home', icon: <FiHome />, path: '/' },
     { name: 'Dashboard', icon: <FiHome />, path: '/dashboard' },
     {
       name: 'Pets',
@@ -36,9 +37,8 @@ const DashboardLayout = () => {
       ],
     },
     { name: 'My Donations', icon: <FiCreditCard />, path: '/dashboard/mydonation' },
-    { name: 'Adoption Request', icon: <FiShoppingCart />, path: '/admin/orders' },
-    { name: 'Sales', icon: <FiBarChart2 />, path: '/admin/sales' },
-    { name: 'Users', icon: <FiUsers />, path: '/admin/users' },
+    { name: 'Adoption Request', icon: <FiShoppingCart />, path: '/dashboard/adoptionRequest' },
+    { name: 'Users', icon: <FiUsers />, path: '/dashboard/user' },
     { name: 'Settings', icon: <FiSettings />, path: '/admin/settings' },
   ];
 

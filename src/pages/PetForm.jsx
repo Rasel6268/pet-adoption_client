@@ -5,6 +5,8 @@ import Select from "react-select";
 import UseAxiosSecure from "../hooks/UseAxiosSecure";
 import { toast } from "react-toastify";
 import { useAuth } from "../hooks/UseAuth";
+import useImage from "../hooks/useCloudinaryImage";
+// import useImage from "../hooks/UseEmageApi";
 
 const petCategories = [
   { value: "dog", label: "Dog" },
@@ -17,9 +19,10 @@ const petCategories = [
 ];
 
 const PetForm = () => {
-  const [image, setImage] = useState(null)
+  
   const AxiosSecure = UseAxiosSecure()
   const {user} = useAuth()
+  const {imageUrl:image, imageHandler} = useImage()
   const {
     register,
     handleSubmit,
@@ -42,18 +45,8 @@ const PetForm = () => {
     })
     
   };
-  const imageHandler = async(e) => {
-    const image = e.target.files[0]
-    const formData = new FormData();
-    formData.append("image", image);
-    const res = await axios.post(
-      `https://api.imgbb.com/1/upload?expiration=600&key=${import.meta.env.VITE_IMAGE_SECRATEKEY
-      }`,
-      formData
-    );
-
-    setImage(res.data.data.url);
-  }
+  console.log(image)
+  
 
   return (
     <form

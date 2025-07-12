@@ -42,11 +42,10 @@ const PetCard = () => {
               <div className="relative">
                 <img
                   className="w-full h-64 object-cover"
-                  src={pet.image || 'https://via.placeholder.com/300'}
+                  src={pet.image}
                   alt={pet.name}
-                  onError={(e) => {
-                    e.target.src = 'https://via.placeholder.com/300';
-                  }}
+                  
+                 
                 />
                 
                 {pet.adopted && (

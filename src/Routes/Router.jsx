@@ -11,7 +11,13 @@ import CreateDonation from "../pages/CreateDonation";
 import MyDonationCampaigns from "../pages/MyDonationCampaigns";
 import Allpet from "../pages/Allpet";
 import PetDetails from "../pages/petDetails";
+import AdoptionRequestsTable from "../pages/AdoptionRequestsTable";
+import UsersTable from "../pages/admin/UsersTable";
+import AllDonationCampaigns from "../pages/AllDonationCampaigns";
+import DonationDetails from "../pages/DonationDetails";
+import UseAxiosSecure from "../hooks/UseAxiosSecure";
 
+const axiosSecure = UseAxiosSecure()
 export const router = createBrowserRouter([{
     path:"/",
     element:<MainLayout></MainLayout>,
@@ -35,6 +41,15 @@ export const router = createBrowserRouter([{
         {
             path:'/pet_details/:id',
             element: <PetDetails></PetDetails>
+        },
+        {
+            path:'/alldonationcampaign',
+            element:<AllDonationCampaigns></AllDonationCampaigns>
+        },
+        {
+            path:'/donationDetails/:id',
+            loader:({params})=> axiosSecure.get(`/donation_details/${params.id}`),
+            element: <DonationDetails></DonationDetails>
         }
     ]
 
@@ -63,7 +78,15 @@ export const router = createBrowserRouter([{
         {
             path:'/dashboard/mydonationcampaign',
             element:<MyDonationCampaigns></MyDonationCampaigns>
-        }
+        },
+        {
+          path:'/dashboard/adoptionRequest',
+          element: <AdoptionRequestsTable></AdoptionRequestsTable>
+        },
+        {
+            path:'/dashboard/user',
+            element: <UsersTable></UsersTable>
+        },
     ]
 }
 ])

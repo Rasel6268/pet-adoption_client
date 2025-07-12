@@ -1,68 +1,52 @@
 import React, { useState } from 'react';
 import { Link } from 'react-router';
 import { useAuth } from '../hooks/UseAuth';
+import { useQuery } from '@tanstack/react-query';
+import UseAxiosSecure from '../hooks/UseAxiosSecure';
+import { ClipLoader } from 'react-spinners';
 
 const MyDonationCampaigns = () => {
 
-    const {user} = useAuth()
-    
+  const { user, loader } = useAuth()
+  const AxiosSecure = UseAxiosSecure()
+
   // Sample data - in a real app, this would come from an API
-  const [campaigns, setCampaigns] = useState([
-    {
-      id: 1,
-      petName: 'Max',
-      maxAmount: 1000,
-      currentAmount: 650,
-      status: 'active',
-      donators: [
-        { name: 'John Doe', amount: 200, date: '2023-05-15' },
-        { name: 'Jane Smith', amount: 150, date: '2023-05-18' },
-        { name: 'Robert Johnson', amount: 300, date: '2023-05-20' }
-      ]
+
+  const { data: myCampaign, isLoading, refetch } = useQuery({
+    queryKey: ['myCampaign', user?.email],
+    queryFn: async () => {
+      const res = await AxiosSecure.get(`/mycampaign?email=${user.email}`)
+      return res.data
     },
-    {
-      id: 2,
-      petName: 'Bella',
-      maxAmount: 800,
-      currentAmount: 800,
-      status: 'completed',
-      donators: [
-        { name: 'Alice Brown', amount: 400, date: '2023-05-10' },
-        { name: 'Michael Wilson', amount: 400, date: '2023-05-12' }
-      ]
-    },
-    {
-      id: 3,
-      petName: 'Charlie',
-      maxAmount: 1200,
-      currentAmount: 300,
-      status: 'paused',
-      donators: [
-        { name: 'Sarah Davis', amount: 300, date: '2023-05-22' }
-      ]
-    }
-  ]);
+    enabled: !!user?.email || !loader,
+  })
+  console.log(myCampaign)
 
   const [selectedCampaign, setSelectedCampaign] = useState(null);
   const [showDonatorsModal, setShowDonatorsModal] = useState(false);
 
   const togglePauseCampaign = (id) => {
-    setCampaigns(campaigns.map(campaign => 
-      campaign.id === id 
-        ? { 
-            ...campaign, 
-            status: campaign.status === 'active' ? 'paused' : 'active' 
-          } 
+    setCampaigns(myCampaign.map(campaign =>
+      campaign._id === id
+        ? {
+          ...campaign,
+          status: campaign.status === 'active' ? 'paused' : 'active'
+        }
         : campaign
     ));
   };
+  if (isLoading || loader) {
+    return <div className="flex justify-center items-center min-h-screen">
+      <ClipLoader color="#3B82F6" size={50} />
+    </div>
+  }
 
   return (
     <div className="min-h-screen bg-gray-50 py-8 px-4 sm:px-6 lg:px-8">
       <div className="max-w-7xl mx-auto">
         <div className="flex justify-between items-center mb-8">
           <h1 className="text-2xl font-bold text-gray-800">My Donation Campaigns</h1>
-          <Link 
+          <Link
             to="/create-donation"
             className="px-4 py-2 bg-blue-600 text-white rounded-md hover:bg-blue-700 transition-colors"
           >
@@ -83,14 +67,14 @@ const MyDonationCampaigns = () => {
                 </tr>
               </thead>
               <tbody className="bg-white divide-y divide-gray-200">
-                {campaigns.map((campaign) => (
-                  <tr key={campaign.id} className="hover:bg-gray-50">
+                {myCampaign.map((campaign) => (
+                  <tr key={campaign._id} className="hover:bg-gray-50">
                     <td className="px-6 py-4 whitespace-nowrap">
                       <div className="flex items-center">
                         <div className="flex-shrink-0 h-10 w-10">
-                          <img 
-                            className="h-10 w-10 rounded-full object-cover" 
-                            src={`https://source.unsplash.com/random/100x100/?${campaign.petName}`} 
+                          <img
+                            className="h-10 w-10 rounded-full object-cover"
+                            src={campaign.imageUrl}
                             alt={campaign.petName}
                           />
                         </div>
@@ -100,43 +84,42 @@ const MyDonationCampaigns = () => {
                       </div>
                     </td>
                     <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
-                      ${campaign.maxAmount.toLocaleString()}
+                      ${campaign.maxDonation}
                     </td>
                     <td className="px-6 py-4 whitespace-nowrap">
                       <div className="w-full bg-gray-200 rounded-full h-2.5">
-                        <div 
-                          className={`h-2.5 rounded-full ${
-                            campaign.currentAmount / campaign.maxAmount >= 1 
-                              ? 'bg-green-500' 
+                        <div
+                          className={`h-2.5 rounded-full ${campaign.donatedAmount / campaign.maxDonation >= 1
+                              ? 'bg-green-500'
                               : 'bg-blue-500'
-                          }`} 
-                          style={{ width: `${Math.min(100, (campaign.currentAmount / campaign.maxAmount) * 100)}%` }}
+                            }`}
+                          style={{ width: `${Math.min(100, (campaign.donatedAmount / campaign.maxDonation) * 100)}%` }}
                         ></div>
                       </div>
                       <div className="text-xs text-gray-500 mt-1">
-                        ${campaign.currentAmount.toLocaleString()} of ${campaign.maxAmount.toLocaleString()} raised
+                        ${campaign.donatedAmount} of ${campaign.maxDonation} raised
                       </div>
                     </td>
                     <td className="px-6 py-4 whitespace-nowrap">
-                      <span className={`px-2 inline-flex text-xs leading-5 font-semibold rounded-full ${
-                        campaign.status === 'active' 
-                          ? 'bg-green-100 text-green-800' 
-                          : campaign.status === 'completed' 
-                            ? 'bg-purple-100 text-purple-800' 
+                      <span className={`px-2 inline-flex text-xs leading-5 font-semibold rounded-full ${campaign.status === 'active'
+                          ? 'bg-green-100 text-green-800'
+                          : campaign.status === 'completed'
+                            ? 'bg-purple-100 text-purple-800'
                             : 'bg-yellow-100 text-yellow-800'
-                      }`}>
-                        {campaign.status.charAt(0).toUpperCase() + campaign.status.slice(1)}
+                        }`}>
+                        {campaign.status
+                          ? campaign.status.charAt(0).toUpperCase() + campaign.status.slice(1)
+                          : 'Unknown'}
                       </span>
                     </td>
                     <td className="px-6 py-4 whitespace-nowrap text-right text-sm font-medium">
                       <div className="flex justify-end space-x-2">
                         <button
-                          onClick={() => togglePauseCampaign(campaign.id)}
-                          className={`px-3 py-1 rounded-md text-xs ${
-                            campaign.status === 'active' 
-                              ? 'bg-yellow-500 hover:bg-yellow-600 text-white' 
+                          onClick={() => togglePauseCampaign(campaign._id)}
+                          className={`px-3 py-1 rounded-md text-xs ${campaign.status === 'active'
+                              ? 'bg-yellow-500 hover:bg-yellow-600 text-white'
                               : 'bg-green-500 hover:bg-green-600 text-white'
-                          }`}
+                            }`}
                           disabled={campaign.status === 'completed'}
                         >
                           {campaign.status === 'active' ? 'Pause' : campaign.status === 'completed' ? 'Completed' : 'Resume'}
@@ -153,7 +136,6 @@ const MyDonationCampaigns = () => {
                             setShowDonatorsModal(true);
                           }}
                           className="px-3 py-1 bg-indigo-500 hover:bg-indigo-600 text-white rounded-md text-xs"
-                          disabled={campaign.donators.length === 0}
                         >
                           View Donators
                         </button>
@@ -183,7 +165,7 @@ const MyDonationCampaigns = () => {
                     <div className="flex justify-between">
                       <div>
                         <p className="text-sm font-medium text-gray-900">{donator.name}</p>
-                        <p className="text-xs text-gray-500">{new Date(donator.date).toLocaleDateString()}</p>
+                        <p className="text-xs text-gray-500">{new Date(donator.date)}</p>
                       </div>
                       <p className="text-sm font-semibold text-green-600">${donator.amount}</p>
                     </div>

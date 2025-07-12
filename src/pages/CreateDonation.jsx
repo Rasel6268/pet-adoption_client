@@ -12,6 +12,7 @@ const CreateDonation = () => {
   const {
     register,
     handleSubmit,
+    reset,
     formState: { errors },
   } = useForm();
 
@@ -20,10 +21,13 @@ const CreateDonation = () => {
     ...data,
     imageUrl,
     createdBy: user.email,
+    donatedAmount:0,
     created_at: new Date().toISOString()
    }
     AxiosSecure.post('/create_donation_campaign',donationInfo).then(()=>{
+     
         toast.success('Campaign create successfull')
+         reset()
     }).catch(err=>{
         toast.error(err.message)
     })
