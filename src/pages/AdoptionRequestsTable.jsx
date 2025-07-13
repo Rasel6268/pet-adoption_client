@@ -1,12 +1,14 @@
-import { useQuery } from '@tanstack/react-query';
+import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import React from 'react';
 import { useAuth } from '../hooks/UseAuth';
 import UseAxiosSecure from '../hooks/UseAxiosSecure';
+import { toast } from 'react-toastify';
 
 const AdoptionRequestsTable = () => {
     // Sample data - in a real app this would come from an API
     const axiosSecure = UseAxiosSecure();
     const { user, loader } = useAuth();
+    const queryClient = useQueryClient();
     const { data: requests = [], isLoading } = useQuery({
         queryKey: ['adoption_request', user?.email],
         queryFn: async () => {
@@ -16,42 +18,26 @@ const AdoptionRequestsTable = () => {
         },
         enabled: !!user?.email && !loader,
     });
+    const { mutate: statusUpdateHandler, isLoading: isUpdating } = useMutation({
+        mutationFn: ({ id, action,petId }) => axiosSecure.patch(`/update_status/${id}`, { action,petId }),
+
+        onSuccess: (res, variables) => {
+            if (res.data?.requestModifiedCount || res.data?.modifiedCount) {
+                toast.success(`Adoption is ${variables.action}`);
+                queryClient.invalidateQueries(['adoption_request']); // refetch updated list
+            } else {
+                toast.warning('No changes made.');
+            }
+        },
+
+        onError: (err) => {
+            toast.error(err?.response?.data?.error || err.message);
+        }
+    });
 
     if (isLoading) {
         return <p>Loading......</p>
     }
-
-
-    //   address
-    // : 
-    // "Reiciendis qui moles"
-    // adoptionDate
-    // : 
-    // "2025-07-10T14:22:43.010Z"
-    // petId
-    // : 
-    // "686eb2b76eeba6ac42fc1343"
-    // petImage
-    // : 
-    // "https://i.ibb.co/Cs0tpBZj/299.webp"
-    // petName
-    // : 
-    // "Leo"
-    // petOwner
-    // : 
-    // "rasel123@gmail.com"
-    // phoneNumber
-    // : 
-    // "01822999001"
-    // userEmail
-    // : 
-    // "bmrasel626825@gmail.com"
-    // userName
-    // : 
-    // "BM Rasel"
-    // _id
-    // : 
-    // "686fccb3a451d0f591cd547a"
 
     return (
         <div className="min-h-screen bg-gray-50 py-8 px-4 sm:px-6 lg:px-8">
@@ -116,14 +102,31 @@ const AdoptionRequestsTable = () => {
 
                                         {/* Actions */}
                                         <td className="px-6 py-4 whitespace-nowrap text-sm font-medium">
-                                            <div className="flex space-x-2">
-                                                <button className="px-3 py-1 bg-green-500 text-white rounded-md hover:bg-green-600 text-xs">
-                                                    Accept
-                                                </button>
-                                                <button className="px-3 py-1 bg-red-500 text-white rounded-md hover:bg-red-600 text-xs">
-                                                    Reject
-                                                </button>
-                                            </div>
+                                            {
+                                                request.status == 'pending' && <div className="flex space-x-2">
+                                                    <button
+                                                        onClick={() => statusUpdateHandler({ id: request._id, petId:request.petId, action: 'accepted' })}
+                                                        disabled={isUpdating}
+                                                        className="px-3 py-1 bg-green-500 text-white cursor-pointer rounded-md hover:bg-green-600 text-xs disabled:opacity-50"
+                                                    >
+                                                        Accept
+                                                    </button>
+                                                    <button
+                                                        onClick={() => statusUpdateHandler({ id: request._id,petId:request.petId, action: 'Reject' })}
+                                                        disabled={isUpdating}
+                                                        className="px-3 py-1 bg-red-500 text-white cursor-pointer rounded-md hover:bg-red-600 text-xs disabled:opacity-50"
+                                                    >
+                                                        Reject
+                                                    </button>
+                                                </div>
+                                            }
+                                            <span
+                                                className={`font-semibold ${request.status === 'accepted' ? 'text-green-600' : request.status == 'Reject' ?  'text-red-600' : ''
+                                                    }`}
+                                            >
+                                                {request.status === 'accepted' ? 'Adopted' : request.status == 'Reject'? 'Request Reject' : ''}
+                                            </span>
+
                                         </td>
                                     </tr>
                                 ))}
