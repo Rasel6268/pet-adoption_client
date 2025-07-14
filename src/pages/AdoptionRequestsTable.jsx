@@ -24,7 +24,7 @@ const AdoptionRequestsTable = () => {
         onSuccess: (res, variables) => {
             if (res.data?.requestModifiedCount || res.data?.modifiedCount) {
                 toast.success(`Adoption is ${variables.action}`);
-                queryClient.invalidateQueries(['adoption_request']); // refetch updated list
+                queryClient.invalidateQueries(['adoption_request']); 
             } else {
                 toast.warning('No changes made.');
             }
