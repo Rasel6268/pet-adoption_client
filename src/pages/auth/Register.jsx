@@ -24,7 +24,6 @@ const RegisterPage = () => {
   const {
     register,
     handleSubmit,
-    watch,
     formState: { errors },
   } = useForm();
   const [showPassword, setShowPassword] = useState(false);
@@ -43,6 +42,7 @@ const RegisterPage = () => {
       name,
       email,
       role: "user",
+      Image,
       created_at: new Date().toISOString(),
     };
     userRegister(email, password)

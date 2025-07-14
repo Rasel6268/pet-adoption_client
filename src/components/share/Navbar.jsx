@@ -20,6 +20,7 @@ const Navbar = () => {
         toast.error(err.message);
       });
   };
+  console.log(isLoggedIn)
 
   return (
     <div className="navbar bg-base-100 shadow-md sticky top-0 z-50">
@@ -115,7 +116,7 @@ const Navbar = () => {
               className="btn btn-ghost btn-circle avatar"
             >
               <div className="w-10 rounded-full bg-primary/10 flex items-center justify-center">
-                <span className="text-lg font-semibold">U</span>
+               <img src={isLoggedIn.photoURL} alt={isLoggedIn.displayName} />
               </div>
             </div>
             <ul

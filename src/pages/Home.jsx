@@ -16,7 +16,6 @@ const Home = () => {
            <AboutUs></AboutUs>
            <SuccessStories></SuccessStories>
            <AdoptionGuide></AdoptionGuide>
-           <Footer></Footer>
         </div>
     );
 };
