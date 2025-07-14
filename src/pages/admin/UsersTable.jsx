@@ -1,68 +1,77 @@
-import React from 'react';
-import { FaUserShield, FaUser, FaEnvelope, FaCrown, FaCheckCircle } from 'react-icons/fa';
-import { useMutation, useQuery } from '@tanstack/react-query';
-import UseAxiosSecure from '../../hooks/UseAxiosSecure';
-import { ClipLoader } from 'react-spinners';
-import Swal from 'sweetalert2';
+import React from "react";
+import {
+  FaUserShield,
+  FaUser,
+  FaEnvelope,
+  FaCrown,
+  FaCheckCircle,
+  FaUserTimes,
+} from "react-icons/fa";
+import { useMutation, useQuery } from "@tanstack/react-query";
+import UseAxiosSecure from "../../hooks/UseAxiosSecure";
+import { ClipLoader } from "react-spinners";
+import Swal from "sweetalert2";
 
 const UsersTable = () => {
-
-  const axiosSecure = UseAxiosSecure()
+  const axiosSecure = UseAxiosSecure();
 
   const { data, isLoading, refetch } = useQuery({
-    queryKey: ['user'],
+    queryKey: ["user"],
     queryFn: async () => {
-      const res = await axiosSecure.get('/alluser')
-      return res.data
-    }
-  })
-  const {mutateAsync: updateRole} = useMutation({
-    mutationFn: async ({id,role}) => {
-       await axiosSecure.patch(`/makeAdmin/${id}/role`, { role })
+      const res = await axiosSecure.get("/alluser");
+      return res.data;
     },
-    onSuccess: ()=>{
+  });
+  const { mutateAsync: updateRole } = useMutation({
+    mutationFn: async ({ id, role }) => {
+      console.log(id,role)
+      await axiosSecure.patch(`/makeAdmin/${id}/role`, { role: role });
+    },
+    onSuccess: () => {
       refetch();
-    }
-  })
+    },
+  });
   const dateFormating = (date) => {
-    const d = new Date(date)
+    const d = new Date(date);
     return d.toLocaleDateString("en-US", {
       year: "numeric",
       month: "long",
       day: "numeric",
     });
+  };
+  const handleRoleChange = async (id, currentRole) => {
+    const action = currentRole === "admin" ? "Remove admin" : "Make admin";
+    const newRole = currentRole === "admin" ? "user" : "admin";
+   
 
-  }
-  const handleRoleChange = async(id,currentRole) =>{
-       const action = currentRole === "admin" ? "Remove admin" : "Make admin";
-        const newRole = currentRole === "admin" ? "user" : "admin";
 
+    const confirm = await Swal.fire({
+      title: `${action}?`,
+      icon: "question",
+      showCancelButton: true,
+      confirmButtonText: "Yes",
+      cancelButtonText: "Cancel",
+    });
+    if (!confirm.isConfirmed) return;
 
-        const confirm = await Swal.fire({
-            title: `${action}?`,
-            icon: "question",
-            showCancelButton: true,
-            confirmButtonText: "Yes",
-            cancelButtonText: "Cancel",
-        });
-      if (!confirm.isConfirmed) return;
-
-      try {
-        updateRole({id,newRole})
-        Swal.fire("Success", `${action} successful`, "success");
-      } catch (err) {
-         Swal.fire("Error", "Failed to update user role", "error");
-      }
-  }
+    try {
+      updateRole({ id, role: newRole });
+      Swal.fire("Success", `${action} successful`, "success");
+    } catch (err) {
+      Swal.fire("Error", "Failed to update user role", "error");
+    }
+  };
 
   const handleMakeAdmin = (userId) => {
     console.log(`Making user ${userId} an admin`);
     // In a real app, this would call an API to update the user's role
   };
   if (isLoading) {
-    return <div className="flex justify-center items-center min-h-screen">
-      <ClipLoader color="#3B82F6" size={50} />
-    </div>
+    return (
+      <div className="flex justify-center items-center min-h-screen">
+        <ClipLoader color="#3B82F6" size={50} />
+      </div>
+    );
   }
 
   return (
@@ -88,11 +97,21 @@ const UsersTable = () => {
             <table className="min-w-full divide-y divide-gray-200">
               <thead className="bg-gray-50">
                 <tr>
-                  <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">User</th>
-                  <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Contact</th>
-                  <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Joined</th>
-                  <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Role</th>
-                  <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Actions</th>
+                  <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                    User
+                  </th>
+                  <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                    Contact
+                  </th>
+                  <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                    Joined
+                  </th>
+                  <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                    Role
+                  </th>
+                  <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                    Actions
+                  </th>
                 </tr>
               </thead>
               <tbody className="bg-white divide-y divide-gray-200">
@@ -109,7 +128,9 @@ const UsersTable = () => {
                           />
                         </div>
                         <div className="ml-4">
-                          <div className="text-sm font-medium text-gray-900">{user.name}</div>
+                          <div className="text-sm font-medium text-gray-900">
+                            {user.name}
+                          </div>
                         </div>
                       </div>
                     </td>
@@ -129,29 +150,36 @@ const UsersTable = () => {
 
                     {/* Role */}
                     <td className="px-6 py-4 whitespace-nowrap">
-                      <span className={`px-2 inline-flex text-xs leading-5 font-semibold rounded-full ${user.role === 'admin' ? 'bg-purple-100 text-purple-800' : 'bg-blue-100 text-blue-800'
-                        }`}>
+                      <span
+                        className={`px-2 inline-flex text-xs leading-5 font-semibold rounded-full ${
+                          user.role === "admin"
+                            ? "bg-purple-100 text-purple-800"
+                            : "bg-blue-100 text-blue-800"
+                        }`}
+                      >
                         {user.role.charAt(0).toUpperCase() + user.role.slice(1)}
                       </span>
                     </td>
 
                     {/* Actions */}
                     <td className="px-4 py-3">
-                      {user.role === 'user' ? (
-                        <button
-                          onClick={() => handleRoleChange(user._id,user.role)}
-                          className="inline-flex items-center px-3 cursor-pointer py-1.5 border border-transparent text-xs font-medium rounded-md shadow-sm text-white bg-indigo-600 hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500 transition-colors duration-150"
-                          title="Grant admin privileges"
-                        >
-                          <FaCrown className="w-3 h-3 mr-1.5" />
-                          Make Admin
-                        </button>
-                      ) : (
-                        <button className="inline-flex items-center cursor-pointer px-3 py-1.5 rounded-md bg-gray-100 text-gray-600 text-xs font-medium">
-                          <FaCheckCircle className="w-3 h-3 mr-1.5 text-green-500" />
-                         Remove Admin
-                        </button>
-                      )}
+                      <button
+                        onClick={() =>handleRoleChange(user._id, user.role || "user")}
+                        className={`btn btn-sm text-white ${user.role === "admin" ? "btn-error" : "btn-primary"
+                        }`}
+                      >
+                        {user.role === "admin" ? (
+                          <>
+                            <FaUserTimes className="mr-1 " />
+                            Remove Admin
+                          </>
+                        ) : (
+                          <>
+                            <FaUserShield className="mr-1" />
+                            Make Admin
+                          </>
+                        )}
+                      </button>
                     </td>
                   </tr>
                 ))}
@@ -163,8 +191,12 @@ const UsersTable = () => {
         {data.length === 0 && (
           <div className="text-center py-12 bg-white rounded-lg shadow border border-gray-200 mt-6">
             <div className="text-gray-400 text-5xl mb-4">👥</div>
-            <h3 className="text-lg font-medium text-gray-900">No users found</h3>
-            <p className="text-gray-500 mt-1">When users register, they'll appear here</p>
+            <h3 className="text-lg font-medium text-gray-900">
+              No users found
+            </h3>
+            <p className="text-gray-500 mt-1">
+              When users register, they'll appear here
+            </p>
           </div>
         )}
       </div>
