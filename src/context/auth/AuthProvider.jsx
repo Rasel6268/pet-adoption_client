@@ -41,7 +41,7 @@ const AuthProvider = ({ children }) => {
 
     if (currentUser?.email) {
       axiosSecure
-        .post('/jwt', { email: currentUser.email },{withCredentials:true})
+        .post('/jwt', { email: currentUser.email },{ withCredentials: true})
         .then((res) => res.data)
         .catch((err) => {
           console.error("JWT Error:", err);

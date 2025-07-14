@@ -15,10 +15,16 @@ const PetAdoptionTable = () => {
   const AxiosSecure = UseAxiosSecure();
   const [sorting, setSorting] = useState([]);
 
-  const { data: pets = [], isLoading, refetch } = useQuery({
+  const {
+    data: pets = [],
+    isLoading,
+    refetch,
+  } = useQuery({
     queryKey: ["mypet", user?.email],
     queryFn: async () => {
-      const res = await AxiosSecure.get(`/mypet?email=${user?.email}`);
+      const res = await AxiosSecure.get(`/mypet?email=${user.email}`, {
+        withCredentials: true,
+      });
       return res.data;
     },
     enabled: !!user?.email && !loader,
@@ -135,7 +141,9 @@ const PetAdoptionTable = () => {
                   ? "bg-gray-200 text-gray-700"
                   : "bg-green-500 text-white hover:bg-green-600"
               }`}
-              title={row.original.adopted ? "Mark as available" : "Mark as adopted"}
+              title={
+                row.original.adopted ? "Mark as available" : "Mark as adopted"
+              }
             >
               {row.original.adopted ? (
                 <>
@@ -329,8 +337,8 @@ const PetAdoptionTable = () => {
                         No pets found
                       </p>
                       <p className="text-gray-400 text-sm mt-1 max-w-md text-center">
-                        You haven't added any pets yet. Start by adding your first
-                        pet to manage adoptions.
+                        You haven't added any pets yet. Start by adding your
+                        first pet to manage adoptions.
                       </p>
                       <button className="mt-4 px-4 py-2 bg-blue-500 text-white rounded-md hover:bg-blue-600 transition-colors text-sm font-medium">
                         Add New Pet
@@ -349,7 +357,10 @@ const PetAdoptionTable = () => {
                         key={cell.id}
                         className="px-6 py-4 whitespace-nowrap text-sm"
                       >
-                        {flexRender(cell.column.columnDef.cell, cell.getContext())}
+                        {flexRender(
+                          cell.column.columnDef.cell,
+                          cell.getContext()
+                        )}
                       </td>
                     ))}
                   </tr>
@@ -365,7 +376,9 @@ const PetAdoptionTable = () => {
             <div className="text-sm text-gray-500">
               Showing{" "}
               <span className="font-medium">
-                {table.getState().pagination.pageIndex * table.getState().pagination.pageSize + 1}
+                {table.getState().pagination.pageIndex *
+                  table.getState().pagination.pageSize +
+                  1}
               </span>{" "}
               to{" "}
               <span className="font-medium">
@@ -389,21 +402,22 @@ const PetAdoptionTable = () => {
               >
                 Previous
               </button>
-              {Array.from({ length: table.getPageCount() }, (_, i) => i + 1).map(
-                (number) => (
-                  <button
-                    key={number}
-                    onClick={() => table.setPageIndex(number - 1)}
-                    className={`px-3 py-1 rounded-md text-sm font-medium ${
-                      table.getState().pagination.pageIndex === number - 1
-                        ? "bg-blue-500 text-white"
-                        : "bg-blue-50 text-blue-600 hover:bg-blue-100"
-                    }`}
-                  >
-                    {number}
-                  </button>
-                )
-              )}
+              {Array.from(
+                { length: table.getPageCount() },
+                (_, i) => i + 1
+              ).map((number) => (
+                <button
+                  key={number}
+                  onClick={() => table.setPageIndex(number - 1)}
+                  className={`px-3 py-1 rounded-md text-sm font-medium ${
+                    table.getState().pagination.pageIndex === number - 1
+                      ? "bg-blue-500 text-white"
+                      : "bg-blue-50 text-blue-600 hover:bg-blue-100"
+                  }`}
+                >
+                  {number}
+                </button>
+              ))}
               <button
                 onClick={() => table.nextPage()}
                 disabled={!table.getCanNextPage()}
