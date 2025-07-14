@@ -7,10 +7,12 @@ import {
   signOut,
 } from "firebase/auth";
 import { auth } from "../../firebaseConfig/firebaseConfig";
+import UseAxiosSecure from "../../hooks/UseAxiosSecure";
 
 const AuthProvider = ({ children }) => {
   const [loader, setLoader] = useState(true);
   const [user, setUser] = useState(null);
+  const axiosSecure = UseAxiosSecure()
 
   const userRegister = (email, password) => {
     setLoader(true);
@@ -33,13 +35,22 @@ const AuthProvider = ({ children }) => {
   };
 
   useEffect(() => {
-    const unsubscribe = onAuthStateChanged(auth, (currentUser) => {
-      setUser(currentUser);
-      setLoader(false);
-    });
+  const unsubscribe = onAuthStateChanged(auth, (currentUser) => {
+    setUser(currentUser);
+    setLoader(false);
 
-    return () => unsubscribe();
-  }, []);
+    if (currentUser?.email) {
+      axiosSecure
+        .post('/jwt', { email: currentUser.email },{withCredentials:true})
+        .then((res) => res.data)
+        .catch((err) => {
+          console.error("JWT Error:", err);
+        });
+    }
+  });
+
+  return () => unsubscribe();
+}, []);
 
   const userInfo = {
     userRegister,
