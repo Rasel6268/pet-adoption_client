@@ -140,15 +140,15 @@ const AdminStats = () => {
           <h3 className="text-lg font-semibold mb-4">Adoption Funnel</h3>
           <div className="space-y-4">
             {[
-              { label: "Profile Views", value: "8,742", percentage: "100%" },
-              { label: "Applications Started", value: "2,531", percentage: "29%" },
-              { label: "Applications Completed", value: "1,846", value: "21%" },
-              { label: "Approved Adoptions", value: "1,284", percentage: "15%" }
+              { label: "Profile Views", values: "8,742", percentage: "100%" },
+              { label: "Applications Started", values: "2,531", percentage: "29%" },
+              { label: "Applications Completed", values: "1,846", value: "21%" },
+              { label: "Approved Adoptions", values: "1,284", percentage: "15%" }
             ].map((item, i) => (
               <div key={i}>
                 <div className="flex justify-between text-sm mb-1">
                   <span className="text-gray-600">{item.label}</span>
-                  <span className="font-medium">{item.value} ({item.percentage})</span>
+                  <span className="font-medium">{item.values} ({item.percentage})</span>
                 </div>
                 <div className="w-full bg-gray-200 rounded-full h-2">
                   <div 

@@ -1,7 +1,7 @@
 import React from 'react';
 import { FaPaw, FaCalendarAlt, FaUser, FaDonate } from 'react-icons/fa';
 
-import { useLoaderData } from 'react-router';
+import { useLoaderData, useNavigate } from 'react-router';
 
 const DonationDetails = () => {
   
@@ -9,6 +9,12 @@ const DonationDetails = () => {
   const lastDate = new Date(donation.lastDate);
   const today = new Date();
   const daysRemaining = Math.ceil((lastDate - today) / (1000 * 60 * 60 * 24));
+  const navigate = useNavigate()
+
+  const donationHandler = (id) =>{
+    console.log(id)
+    navigate(`/dashboard/payment/${id}`)
+  }
 
   return (
     <div className="min-h-screen bg-gray-50 py-12 px-4 sm:px-6 lg:px-8">
@@ -93,7 +99,7 @@ const DonationDetails = () => {
 
             {/* Donate Button */}
             <div className="text-center mt-8">
-              <button className="inline-flex items-center px-8 py-3 cursor-pointer bg-blue-600 text-white font-medium rounded-lg hover:bg-blue-700 transition-colors shadow-md hover:shadow-lg">
+              <button onClick={()=>donationHandler(donation._id)} className="inline-flex items-center px-8 py-3 cursor-pointer bg-blue-600 text-white font-medium rounded-lg hover:bg-blue-700 transition-colors shadow-md hover:shadow-lg">
                 <FaDonate className="mr-2" />
                 Donate Now
               </button>
