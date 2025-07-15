@@ -20,6 +20,8 @@ import AllPets from "../pages/admin/AllPets";
 import Payment from "../pages/Payment";
 import MyDonations from "../pages/MyDonations";
 import AllDonations from "../pages/admin/AllDonations";
+import Forbidden from "../pages/forbidden/Forbidden";
+import AdminRoute from "./AdminRoute";
 
 const axiosSecure = UseAxiosSecure()
 export const router = createBrowserRouter([{
@@ -54,6 +56,10 @@ export const router = createBrowserRouter([{
             path:'/donationDetails/:id',
             loader:({params})=> axiosSecure.get(`/donation_details/${params.id}`),
             element: <DonationDetails></DonationDetails>
+        },
+        {
+            path:'/forbidden',
+            element: <Forbidden></Forbidden>
         }
     ]
 
@@ -89,11 +95,11 @@ export const router = createBrowserRouter([{
         },
         {
             path:'/dashboard/user',
-            element: <UsersTable></UsersTable>
+            element: <AdminRoute><UsersTable></UsersTable></AdminRoute>
         },
         {
             path: '/dashboard/all_pets',
-            element: <AllPets></AllPets>
+            element: <AdminRoute><AllPets></AllPets></AdminRoute>
         },
         {
             path:'/dashboard/payment/:id',
@@ -105,7 +111,7 @@ export const router = createBrowserRouter([{
         },
         {
             path:'/dashboard/alldonation',
-            element: <AllDonations></AllDonations>
+            element: <AdminRoute><AllDonations></AllDonations></AdminRoute>
         }
     ]
 }

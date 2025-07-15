@@ -5,9 +5,11 @@ import { auth } from "../../firebaseConfig/firebaseConfig";
 import { toast } from "react-toastify";
 import { Link, useNavigate } from "react-router";
 
+
 const Navbar = () => {
   const { user: isLoggedIn, userLogOut } = useAuth();
   const navigate = useNavigate()
+  
 
   const logoutHandler = () => {
     userLogOut()

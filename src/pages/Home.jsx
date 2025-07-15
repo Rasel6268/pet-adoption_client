@@ -5,10 +5,12 @@ import AdoptionCTA from '../components/AdoptionCTA';
 import AboutUs from '../components/AboutUs';
 import SuccessStories from '../components/SuccessStories';
 import AdoptionGuide from '../components/AdoptionGuide';
+import useUserRole from '../hooks/useUserRole';
 
 
 const Home = () => {
-    return (
+    
+     return (
         <div>
            <BannerSlider></BannerSlider>
            <PetsCategory></PetsCategory>
