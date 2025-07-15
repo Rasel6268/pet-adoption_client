@@ -40,6 +40,8 @@ const DashboardLayout = () => {
     { name: 'Adoption Request', icon: <FiShoppingCart />, path: '/dashboard/adoptionRequest' },
     { name: 'Users', icon: <FiUsers />, path: '/dashboard/user' },
     { name: 'All pets', icon: <FiUsers />, path: '/dashboard/all_pets' },
+    ///dashboard/alldonation
+    { name: 'All Donation', icon: <FiUsers />, path: '/dashboard/alldonation' },
 
     { name: 'Settings', icon: <FiSettings />, path: '/admin/settings' },
   ];

@@ -18,6 +18,8 @@ import DonationDetails from "../pages/DonationDetails";
 import UseAxiosSecure from "../hooks/UseAxiosSecure";
 import AllPets from "../pages/admin/AllPets";
 import Payment from "../pages/Payment";
+import MyDonations from "../pages/MyDonations";
+import AllDonations from "../pages/admin/AllDonations";
 
 const axiosSecure = UseAxiosSecure()
 export const router = createBrowserRouter([{
@@ -96,6 +98,14 @@ export const router = createBrowserRouter([{
         {
             path:'/dashboard/payment/:id',
             element: <Payment></Payment>
+        },
+        {
+            path:'/dashboard/mydonation',
+            element: <MyDonations></MyDonations>
+        },
+        {
+            path:'/dashboard/alldonation',
+            element: <AllDonations></AllDonations>
         }
     ]
 }

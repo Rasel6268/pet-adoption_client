@@ -5,7 +5,7 @@ import AdoptionCTA from '../components/AdoptionCTA';
 import AboutUs from '../components/AboutUs';
 import SuccessStories from '../components/SuccessStories';
 import AdoptionGuide from '../components/AdoptionGuide';
-import Footer from '../components/Footer';
+
 
 const Home = () => {
     return (

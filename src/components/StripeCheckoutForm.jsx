@@ -1,12 +1,10 @@
 import React, { useEffect, useState } from "react";
 import { CardElement, useStripe, useElements } from "@stripe/react-stripe-js";
-import { useParams } from "react-router";
 import UseAxiosSecure from "../hooks/UseAxiosSecure";
 import { useAuth } from "../hooks/UseAuth";
 import { toast } from "react-toastify";
 
-const StripeCheckoutForm = () => {
-  const { id } = useParams();
+const StripeCheckoutForm = ({ id, onClose }) => {
   const [donationDetail, setDonationDetail] = useState();
   const [loader, setLoader] = useState(true);
   const axiosSecure = UseAxiosSecure();
@@ -20,10 +18,9 @@ const StripeCheckoutForm = () => {
   const [success, setSuccess] = useState("");
 
   useEffect(() => {
-    axiosSecure.get(`/donation_details/${id}`)
-      .then((result) => {
-        setDonationDetail(result.data);
-      })
+    axiosSecure
+      .get(`/donation_details/${id}`)
+      .then((result) => setDonationDetail(result.data))
       .catch((err) => console.log(err.message))
       .finally(() => setLoader(false));
   }, [id]);
@@ -45,10 +42,9 @@ const StripeCheckoutForm = () => {
     }
 
     try {
-      // Step 1: Create Payment Method
       const { error: stripeError, paymentMethod } = await stripe.createPaymentMethod({
         type: "card",
-        card: card,
+        card,
         billing_details: {
           name: user?.displayName || "Anonymous",
           email: user?.email || "no-email@example.com"
@@ -61,33 +57,34 @@ const StripeCheckoutForm = () => {
         return;
       }
 
-      // Step 2: Create Payment Intent from backend
       const response = await axiosSecure.post('/create-payment-intent', {
         donerName: user?.displayName,
-        amount: Number(amount) * 100, // Convert to cents
+        amount: Number(amount) * 100,
         donationId: id,
-        email: user?.email
+        email: user?.email,
+        
       });
 
       const clientSecret = response?.data?.clientSecret;
 
       if (!clientSecret) {
-        setError("Something went wrong while creating payment intent.");
+        setError("Failed to create payment intent.");
         setProcessing(false);
         return;
       }
 
-      // Step 3: Confirm Payment
       const confirmResult = await stripe.confirmCardPayment(clientSecret, {
         payment_method: paymentMethod.id,
       });
+
       const paymentData = {
-          donationId: id,
-          email: user?.email,
-          amount,
-          transactionsId: confirmResult.paymentIntent.id,
-          payment_method: confirmResult.paymentIntent.payment_method_types?.[0],
-        };
+        donationId: id,
+        pet: donationDetail.petName,
+        email: user?.email,
+        amount,
+        transactionsId: confirmResult.paymentIntent.id,
+        payment_method: confirmResult.paymentIntent.payment_method_types?.[0],
+      };
 
       if (confirmResult.error) {
         setError(confirmResult.error.message);
@@ -98,9 +95,10 @@ const StripeCheckoutForm = () => {
         elements.getElement(CardElement).clear();
         setProcessing(false);
 
-         const storeRes = await axiosSecure.post("/store_payment", paymentData);
-          if (storeRes.data.paymentId) {
+        const storeRes = await axiosSecure.post("/store_payment", paymentData);
+        if (storeRes.data.paymentId) {
           toast.success(storeRes.data.message);
+          if (onClose) onClose();
         } else {
           toast.warn("Payment succeeded, but saving failed.");
         }
@@ -129,38 +127,27 @@ const StripeCheckoutForm = () => {
   };
 
   return (
-    <div className="max-w-md mx-auto bg-white shadow-md rounded-lg p-6 mt-8">
-      <h2 className="text-xl font-semibold text-center text-gray-800 mb-4">Complete Your Donation</h2>
+    <div className="bg-white p-4 rounded-md">
+      <h2 className="text-lg font-semibold mb-3 text-gray-800 text-center">Support {donationDetail?.petName}</h2>
+      <form onSubmit={handleSubmit} className="space-y-4">
+        <input
+          type="number"
+          placeholder="Enter amount"
+          value={amount}
+          onChange={(e) => setAmount(e.target.value)}
+          min="1"
+          required
+          className="w-full px-4 py-2 border rounded-md focus:ring focus:ring-green-400"
+        />
 
-      {donationDetail && (
-        <p className="text-center text-gray-600 mb-6">Support for: <strong>{donationDetail.petName}</strong></p>
-      )}
-
-      <form onSubmit={handleSubmit} className="space-y-6">
-        <div>
-          <label className="block text-sm font-medium text-gray-700 mb-1">Donation Amount ($)</label>
-          <input
-            type="number"
-            placeholder="Enter amount"
-            value={amount}
-            onChange={(e) => setAmount(e.target.value)}
-            min="1"
-            required
-            className="w-full px-4 py-2 border rounded-md focus:ring focus:ring-green-400"
-          />
-        </div>
-
-        <div>
-          <label className="block text-sm font-medium text-gray-700 mb-1">Card Information</label>
-          <div className="border border-gray-300 p-3 rounded-md">
-            <CardElement options={cardStyle} />
-          </div>
+        <div className="border border-gray-300 p-3 rounded-md">
+          <CardElement options={cardStyle} />
         </div>
 
         <button
           type="submit"
           disabled={!stripe || processing}
-          className={`w-full py-3 px-4 text-white rounded-md ${processing ? 'bg-green-400' : 'bg-green-600 hover:bg-green-700'}`}
+          className={`w-full py-2 px-4 cursor-pointer text-white rounded-md ${processing ? 'bg-green-400' : 'bg-green-600 hover:bg-green-700'}`}
         >
           {processing ? 'Processing...' : `Pay $${amount || '0'}`}
         </button>

@@ -1,20 +1,19 @@
-import React from 'react';
+import React, { useState } from 'react';
+import { Button, Modal, ModalHeader, ModalBody } from 'flowbite-react';
 import { FaPaw, FaCalendarAlt, FaUser, FaDonate } from 'react-icons/fa';
+import { useLoaderData } from 'react-router';
+import StripeCheckoutForm from '../components/StripeCheckoutForm';
+import { Elements } from '@stripe/react-stripe-js';
+import { loadStripe } from '@stripe/stripe-js';
 
-import { useLoaderData, useNavigate } from 'react-router';
 
 const DonationDetails = () => {
-  
-  const {data : donation} = useLoaderData()
+  const { data: donation } = useLoaderData();
   const lastDate = new Date(donation.lastDate);
   const today = new Date();
   const daysRemaining = Math.ceil((lastDate - today) / (1000 * 60 * 60 * 24));
-  const navigate = useNavigate()
-
-  const donationHandler = (id) =>{
-    console.log(id)
-    navigate(`/dashboard/payment/${id}`)
-  }
+  const [openModal, setOpenModal] = useState(false);
+   const stripePromise = loadStripe('pk_test_51RggLvCznRo03k4hoO7oBPA4corLAtWHbi3GUAWhAo93WobhaR9Iw32epBoagd1FnFgt8vRUKyTEpRpGIFq5fzib00WEvpvr8X ');
 
   return (
     <div className="min-h-screen bg-gray-50 py-12 px-4 sm:px-6 lg:px-8">
@@ -22,18 +21,15 @@ const DonationDetails = () => {
         <div className="bg-white rounded-xl shadow-md overflow-hidden flex flex-col md:flex-row">
           {/* Left Column - Pet Image */}
           <div className="md:w-1/2">
-            <div className="h-full w-full">
-              <img
-                className="w-full h-full object-cover min-h-96"
-                src={donation.imageUrl}
-                alt={donation.petName}
-              />
-            </div>
+            <img
+              className="w-full h-full object-cover min-h-96"
+              src={donation.imageUrl}
+              alt={donation.petName}
+            />
           </div>
 
           {/* Right Column - Content */}
           <div className="md:w-1/2 p-6 md:p-8">
-            {/* Pet Name */}
             <h1 className="text-3xl font-bold text-gray-900 mb-4 flex items-center">
               <FaPaw className="text-blue-500 mr-2" />
               {donation.petName}
@@ -53,12 +49,19 @@ const DonationDetails = () => {
                 <div
                   className="bg-blue-600 h-3 rounded-full"
                   style={{
-                    width: `${Math.min(100, (donation.donatedAmount / donation.maxDonation) * 100)}%`
+                    width: `${Math.min(
+                      100,
+                      (donation.donatedAmount / donation.maxDonation) * 100
+                    )}%`,
                   }}
                 ></div>
               </div>
               <div className="text-center mt-2 text-sm text-gray-500">
-                {((donation.donatedAmount / donation.maxDonation) * 100).toFixed(1)}% funded
+                {(
+                  (donation.donatedAmount / donation.maxDonation) *
+                  100
+                ).toFixed(1)}
+                % funded
               </div>
             </div>
 
@@ -69,7 +72,7 @@ const DonationDetails = () => {
                 <div>
                   <p className="text-sm text-gray-500">Last Donation Date</p>
                   <p className="font-medium">
-                    {new Date(donation.lastDate).toLocaleDateString()} 
+                    {lastDate.toLocaleDateString()}
                     <span className="ml-2 text-sm text-blue-600">
                       ({daysRemaining > 0 ? `${daysRemaining} days remaining` : 'Campaign ended'})
                     </span>
@@ -99,14 +102,30 @@ const DonationDetails = () => {
 
             {/* Donate Button */}
             <div className="text-center mt-8">
-              <button onClick={()=>donationHandler(donation._id)} className="inline-flex items-center px-8 py-3 cursor-pointer bg-blue-600 text-white font-medium rounded-lg hover:bg-blue-700 transition-colors shadow-md hover:shadow-lg">
+              <Button
+                onClick={() => setOpenModal(true)}
+                className="inline-flex items-center cursor-pointer px-8 py-3 bg-blue-600 text-white font-medium rounded-lg hover:bg-blue-700 transition-colors shadow-md hover:shadow-lg"
+              >
                 <FaDonate className="mr-2" />
                 Donate Now
-              </button>
+              </Button>
             </div>
           </div>
         </div>
       </div>
+
+      {/* Modal */}
+      <Modal show={openModal} size="md" onClose={() => setOpenModal(false)} popup>
+        <ModalHeader />
+        <ModalBody>
+          <div className="text-center">
+             <Elements stripe={stripePromise}>
+               <StripeCheckoutForm id={donation._id} onClose={() => setOpenModal(false)} />
+             </Elements>
+           
+          </div>
+        </ModalBody>
+      </Modal>
     </div>
   );
 };
