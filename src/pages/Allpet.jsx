@@ -1,25 +1,24 @@
+import React, { useState } from 'react';
 import { useQuery } from '@tanstack/react-query';
 import UseAxios from '../hooks/UseAxios';
-import React from 'react';
-import { FaHeart, FaRegHeart, FaPaw, FaMapMarkerAlt, FaUserAlt } from 'react-icons/fa';
 import { ClipLoader } from 'react-spinners';
 import { Link } from 'react-router';
+import { FaPaw, FaMapMarkerAlt } from 'react-icons/fa';
 
 const PetCard = () => {
   const axiosInstance = UseAxios();
-  
+  const [search, setSearch] = useState('');
+  const [category, setCategory] = useState('');
 
-  const { data: pets = [], isLoading } = useQuery({
-    queryKey: ['allpets'],
+  const { data: pets = [], isLoading, refetch } = useQuery({
+    queryKey: ['allpets', search, category],
     queryFn: async () => {
-      const res = await axiosInstance.get('/all-pet');
+      const res = await axiosInstance.get(`/not_adoptpet?search=${search}&category=${category}`);
       return res.data;
     }
   });
 
- 
-
-  if (isLoading) {
+  if (!refetch) {
     return (
       <div className="flex justify-center items-center min-h-screen">
         <ClipLoader color="#3B82F6" size={50} />
@@ -31,50 +30,57 @@ const PetCard = () => {
     <div className="bg-gray-50 py-12 px-4 sm:px-6 lg:px-8">
       <div className="max-w-7xl mx-auto">
         <h1 className="text-3xl font-bold text-gray-900 mb-8 text-center">Meet Our Furry Friends</h1>
-        
+
+        {/* Search and Category Filter */}
+        <div className="flex flex-col md:flex-row justify-between items-center mb-8 gap-4">
+          <input
+            type="text"
+            placeholder="Search by name..."
+            value={search}
+            onChange={(e) => setSearch(e.target.value)}
+            className="w-full md:w-1/2 px-4 py-2 border border-gray-300 rounded-md"
+          />
+
+          <select
+            value={category}
+            onChange={(e) => setCategory(e.target.value)}
+            className="w-full md:w-1/3 px-4 py-2 border border-gray-300 rounded-md"
+          >
+            <option value="">All Categories</option>
+            <option value="dog">Dog</option>
+            <option value="cat">Cat</option>
+            <option value="bird">Bird</option>
+            <option value="rabbit">Rabbit</option>
+          </select>
+        </div>
+
+        {/* Pet Cards */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-8">
           {pets.map((pet) => (
-            <div 
-              key={pet._id} 
-              className="bg-white rounded-xl shadow-md overflow-hidden hover:shadow-xl transition-all duration-300"
-            >
-              {/* Pet Image with Favorite Button */}
+            <div key={pet._id} className="bg-white rounded-xl shadow-md hover:shadow-xl transition-all duration-300">
               <div className="relative">
-                <img
-                  className="w-full h-64 object-cover"
-                  src={pet.image}
-                  alt={pet.name}
-                  
-                 
-                />
-                
+                <img className="w-full h-64 object-cover" src={pet.image} alt={pet.name} />
                 {pet.adopted && (
                   <div className="absolute top-3 left-3 bg-green-500 text-white text-xs font-bold px-3 py-1 rounded-full">
                     Adopted
                   </div>
                 )}
               </div>
-
-              {/* Pet Basic Info */}
               <div className="p-6">
                 <div className="flex justify-between items-start mb-2">
                   <h2 className="text-xl font-bold text-gray-900">{pet.name}</h2>
-                  <span className="flex items-center text-sm text-gray-600">
-                    <FaPaw className="mr-1" />
-                    {pet.age} yrs
+                  <span className="text-sm text-gray-600 flex items-center">
+                    <FaPaw className="mr-1" /> {pet.age} yrs
                   </span>
                 </div>
-
-                <div className="flex items-center text-gray-600 mb-4">
-                  <FaMapMarkerAlt className="mr-1 text-sm" />
-                  <span className="text-sm">{pet.location}</span>
+                <div className="text-sm text-gray-600 flex items-center mb-4">
+                  <FaMapMarkerAlt className="mr-1" />
+                  {pet.location}
                 </div>
-
                 <p className="text-gray-700 mb-4 line-clamp-2">{pet.shortDescription}</p>
-
-                <Link to={`/pet_details/${pet._id}`} className='py-2 px-4 bg-blue-600 text-white rounded-md'>See Details</Link>
-
-                
+                <Link to={`/pet_details/${pet._id}`} className="py-2 px-4 bg-blue-600 text-white rounded-md">
+                  See Details
+                </Link>
               </div>
             </div>
           ))}
