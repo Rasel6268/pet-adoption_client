@@ -22,6 +22,7 @@ const CreateDonation = () => {
     imageUrl,
     createdBy: user.email,
     donatedAmount:0,
+    status: 'unpaused',
     created_at: new Date().toISOString()
    }
     AxiosSecure.post('/create_donation_campaign',donationInfo).then(()=>{

@@ -42,7 +42,7 @@ const DashboardLayout = () => {
       ],
     },
     {
-      name: 'Donations',
+      name: 'Donations Campaign',
       icon: <FiDollarSign />,
       roles: ['user','admin'],
       subItems: [

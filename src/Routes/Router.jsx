@@ -22,6 +22,7 @@ import MyDonations from "../pages/MyDonations";
 import AllDonations from "../pages/admin/AllDonations";
 import Forbidden from "../pages/forbidden/Forbidden";
 import AdminRoute from "./AdminRoute";
+import EditCampaign from "../pages/EditCampaign";
 
 const axiosSecure = UseAxiosSecure()
 export const router = createBrowserRouter([{
@@ -60,6 +61,11 @@ export const router = createBrowserRouter([{
         {
             path:'/forbidden',
             element: <Forbidden></Forbidden>
+        },
+        {
+            path:'/edit_campaign/:id',
+            loader:({params})=> axiosSecure.get(`/detailsCampaign/${params.id}`),
+            element:<EditCampaign></EditCampaign>
         }
     ]
 

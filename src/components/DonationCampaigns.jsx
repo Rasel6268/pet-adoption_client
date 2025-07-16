@@ -15,7 +15,7 @@ const DonationCampaigns = ({ campaign }) => {
       <div className="relative h-48 overflow-hidden">
         <img
           className="w-full h-full object-cover"
-          src={campaign.petImage}
+          src={campaign.imageUrl}
           alt={campaign.petName}
           
         />

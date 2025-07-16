@@ -42,14 +42,15 @@ const StripeCheckoutForm = ({ id, onClose }) => {
     }
 
     try {
-      const { error: stripeError, paymentMethod } = await stripe.createPaymentMethod({
-        type: "card",
-        card,
-        billing_details: {
-          name: user?.displayName || "Anonymous",
-          email: user?.email || "no-email@example.com"
-        },
-      });
+      const { error: stripeError, paymentMethod } =
+        await stripe.createPaymentMethod({
+          type: "card",
+          card,
+          billing_details: {
+            name: user?.displayName || "Anonymous",
+            email: user?.email || "no-email@example.com",
+          },
+        });
 
       if (stripeError) {
         setError(stripeError.message);
@@ -57,12 +58,11 @@ const StripeCheckoutForm = ({ id, onClose }) => {
         return;
       }
 
-      const response = await axiosSecure.post('/create-payment-intent', {
+      const response = await axiosSecure.post("/create-payment-intent", {
         donerName: user?.displayName,
         amount: Number(amount) * 100,
         donationId: id,
         email: user?.email,
-        
       });
 
       const clientSecret = response?.data?.clientSecret;
@@ -79,12 +79,14 @@ const StripeCheckoutForm = ({ id, onClose }) => {
 
       const paymentData = {
         donationId: id,
+        donerName: user?.displayName,
         pet: donationDetail.petName,
         email: user?.email,
         amount,
         transactionsId: confirmResult.paymentIntent.id,
         payment_method: confirmResult.paymentIntent.payment_method_types?.[0],
       };
+      console.log(paymentData)
 
       if (confirmResult.error) {
         setError(confirmResult.error.message);
@@ -113,22 +115,24 @@ const StripeCheckoutForm = ({ id, onClose }) => {
   const cardStyle = {
     style: {
       base: {
-        fontSize: '16px',
-        color: '#32325d',
-        '::placeholder': {
-          color: '#aab7c4',
+        fontSize: "16px",
+        color: "#32325d",
+        "::placeholder": {
+          color: "#aab7c4",
         },
       },
       invalid: {
-        color: '#fa755a',
-        iconColor: '#fa755a',
+        color: "#fa755a",
+        iconColor: "#fa755a",
       },
     },
   };
 
   return (
     <div className="bg-white p-4 rounded-md">
-      <h2 className="text-lg font-semibold mb-3 text-gray-800 text-center">Support {donationDetail?.petName}</h2>
+      <h2 className="text-lg font-semibold mb-3 text-gray-800 text-center">
+        Support {donationDetail?.petName}
+      </h2>
       <form onSubmit={handleSubmit} className="space-y-4">
         <input
           type="number"
@@ -147,13 +151,17 @@ const StripeCheckoutForm = ({ id, onClose }) => {
         <button
           type="submit"
           disabled={!stripe || processing}
-          className={`w-full py-2 px-4 cursor-pointer text-white rounded-md ${processing ? 'bg-green-400' : 'bg-green-600 hover:bg-green-700'}`}
+          className={`w-full py-2 px-4 cursor-pointer text-white rounded-md ${
+            processing ? "bg-green-400" : "bg-green-600 hover:bg-green-700"
+          }`}
         >
-          {processing ? 'Processing...' : `Pay $${amount || '0'}`}
+          {processing ? "Processing..." : `Pay $${amount || "0"}`}
         </button>
 
         {error && <p className="text-red-500 text-sm">{error}</p>}
-        {success && <p className="text-green-600 text-sm font-medium">{success}</p>}
+        {success && (
+          <p className="text-green-600 text-sm font-medium">{success}</p>
+        )}
       </form>
     </div>
   );
