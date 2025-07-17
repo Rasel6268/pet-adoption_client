@@ -1,9 +1,11 @@
 import React from 'react';
-import { FaPaw, FaHeart, FaEye } from 'react-icons/fa';
+import { FaPaw, FaHeart, FaEye, FaPause } from 'react-icons/fa';
 import { Link } from 'react-router';
 
 const DonationCampaigns = ({ campaign }) => {
   // Calculate donation progress percentage
+  const isPaused = campaign.status === 'paused';
+
   const progressPercentage = Math.min(
     100,
     (campaign.donatedAmount / campaign.maxDonation) * 100
@@ -17,12 +19,21 @@ const DonationCampaigns = ({ campaign }) => {
           className="w-full h-full object-cover"
           src={campaign.imageUrl}
           alt={campaign.petName}
-          
         />
         {/* Favorite Button */}
-        <button className="absolute top-3 right-3 p-2 bg-white/80 rounded-full backdrop-blur-sm hover:bg-white transition-colors">
+        <button
+          className="absolute top-3 right-3 p-2 bg-white/80 rounded-full backdrop-blur-sm hover:bg-white transition-colors"
+          disabled={isPaused}
+        >
           <FaHeart className="text-pink-500 text-lg" />
         </button>
+
+        {/* Paused Badge */}
+        {isPaused && (
+          <span className="absolute top-3 left-3 bg-yellow-500 text-white text-xs px-2 py-1 rounded-full flex items-center gap-1">
+            <FaPause /> Paused
+          </span>
+        )}
       </div>
 
       {/* Pet Info */}
@@ -57,16 +68,26 @@ const DonationCampaigns = ({ campaign }) => {
         </div>
 
         {/* View Details Button */}
-        <Link to={`/donationDetails/${campaign._id}`} className="w-full cursor-pointer flex items-center justify-center px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors">
-          <FaEye className="mr-2" />
-          View Details
-        </Link>
+        {isPaused ? (
+          <button
+            disabled
+            className="w-full cursor-not-allowed flex items-center justify-center px-4 py-2 bg-gray-400 text-white rounded-lg"
+          >
+            <FaPause className="mr-2" />
+            Campaign Paused
+          </button>
+        ) : (
+          <Link
+            to={`/donationDetails/${campaign._id}`}
+            className="w-full cursor-pointer flex items-center justify-center px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors"
+          >
+            <FaEye className="mr-2" />
+            View Details
+          </Link>
+        )}
       </div>
     </div>
   );
 };
-
-// Example usage with sample data
-
 
 export default DonationCampaigns;
