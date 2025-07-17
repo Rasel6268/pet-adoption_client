@@ -1,54 +1,42 @@
-import React from 'react';
-import DonationCampaigns from '../components/DonationCampaigns';
-import UseAxiosSecure from '../hooks/UseAxiosSecure';
-import { ClipLoader } from 'react-spinners';
-import { useQuery } from '@tanstack/react-query';
+import React from "react";
+import DonationCampaigns from "../components/DonationCampaigns";
+import UseAxiosSecure from "../hooks/UseAxiosSecure";
+import { ClipLoader } from "react-spinners";
+import { useInfiniteQuery } from "@tanstack/react-query";
+import { useInView } from "react-intersection-observer";
+import Skeleton from "react-loading-skeleton";
+import "react-loading-skeleton/dist/skeleton.css";
 
 const AllDonationCampaigns = () => {
-  //  const campaigns = [
-  //   {
-  //     id: 1,
-  //     petName: 'Whiskers',
-  //     petImage: 'https://i.ibb.co/Cs0tpBZj/299.webp',
-  //     category: 'Cat',
-  //     maxAmount: 1000,
-  //     donatedAmount: 650,
-  //   },
-  //   {
-  //     id: 2,
-  //     petName: 'Max',
-  //     petImage: 'https://images.unsplash.com/photo-1586671267731-da2cf3ceeb80',
-  //     category: 'Dog',
-  //     maxAmount: 1500,
-  //     donatedAmount: 1500,
-  //   },
-  //   {
-  //     id: 3,
-  //     petName: 'Bella',
-  //     petImage: 'https://images.unsplash.com/photo-1514888286974-6c03e2ca1dba',
-  //     category: 'Rabbit',
-  //     maxAmount: 800,
-  //     donatedAmount: 250,
-  //   },
-  // ];
+  const AxiosSecure = UseAxiosSecure();
+  const { ref, inView } = useInView();
 
-   const AxiosSecure = UseAxiosSecure()
+  const {
+    data,
+    isLoading,
+    fetchNextPage,
+    hasNextPage,
+    isError,
+    isFetchingNextPage,
+  } = useInfiniteQuery({
+    queryKey: ["allCampaign"],
+    queryFn: async ({ pageParam = 1 }) => {
+      const res = await AxiosSecure.get(`/allcampaign?page=${pageParam}&limit=8`);
+      return res.data;
+    },
+    getNextPageParam: (lastPage, allPages) => {
+      // Assume server returns [] when no more
+      return lastPage.length === 8 ? allPages.length + 1 : undefined;
+    },
+  });
 
-  // Sample data - in a real app, this would come from an API
+  const campaigns = data?.pages.flat() || [];
 
-  const { data: campaigns = [], isLoading, refetch } = useQuery({
-    queryKey: ['allCampaign'],
-    queryFn: async () => {
-      const res = await AxiosSecure.get('/allcampaign')
-      return res.data
+  React.useEffect(() => {
+    if (inView && hasNextPage && !isFetchingNextPage) {
+      fetchNextPage();
     }
-    
-  })
-  if (isLoading) {
-    return <div className="flex justify-center items-center min-h-screen">
-      <ClipLoader color="#3B82F6" size={50} />
-    </div>
-  }
+  }, [inView, hasNextPage, isFetchingNextPage, fetchNextPage]);
 
   return (
     <div className="min-h-screen bg-gray-50 py-12 px-4 sm:px-6 lg:px-8">
@@ -56,12 +44,44 @@ const AllDonationCampaigns = () => {
         <h1 className="text-3xl font-bold text-gray-900 mb-8 text-center">
           Donation Campaigns
         </h1>
-        
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
-          {campaigns.map((campaign) => (
-            <DonationCampaigns key={campaign._id} campaign={campaign} />
-          ))}
+
+        {isLoading ? (
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+            {[...Array(6)].map((_, index) => (
+              <div key={index} className="bg-white rounded-xl shadow-md p-6">
+                <Skeleton height={200} className="w-full mb-4" />
+                <Skeleton height={20} width="60%" className="mb-2" />
+                <Skeleton height={15} width="40%" className="mb-2" />
+                <Skeleton count={2} height={14} />
+              </div>
+            ))}
+          </div>
+        ) : isError ? (
+          <p className="text-red-500 text-center">Failed to load campaigns.</p>
+        ) : (
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+            {campaigns.map((campaign) => (
+              <DonationCampaigns key={campaign._id} campaign={campaign} />
+            ))}
+          </div>
+        )}
+
+        <div ref={ref} className="flex justify-center items-center mt-6 h-12">
+          {isFetchingNextPage && <ClipLoader color="#3B82F6" size={30} />}
+          {!hasNextPage && !isLoading && campaigns.length > 0 && (
+            <p className="text-gray-400">No more campaigns to load</p>
+          )}
         </div>
+
+        {campaigns.length === 0 && !isLoading && (
+          <div className="text-center py-12">
+            <div className="text-gray-400 text-5xl mb-4">🐾</div>
+            <h3 className="text-lg font-medium text-gray-900">No campaigns found</h3>
+            <p className="text-gray-500 mt-1">
+              Try again later or check your filters.
+            </p>
+          </div>
+        )}
       </div>
     </div>
   );

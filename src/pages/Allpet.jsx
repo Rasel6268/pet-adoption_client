@@ -26,7 +26,7 @@ const PetCard = () => {
     queryKey: ["allpets", search, category],
     queryFn: async ({ pageParam = 1 }) => {
       const res = await axiosInstance.get(
-        `/not_adoptpet?search=${search}&category=${category}&page=${pageParam}&limit=8`
+        `/not_adoptpet?search=${search}&category=${category}&page=${pageParam}&limit=6`
       );
       return res.data;
     },
@@ -114,7 +114,7 @@ const PetCard = () => {
         ) : isError ? (
           <p className="text-red-500">Failed to load pets.</p>
         ) : (
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-8">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
             {allPets.map((pet) => (
               <div
                 key={pet._id}
