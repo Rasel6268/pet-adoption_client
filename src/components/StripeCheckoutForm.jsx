@@ -85,6 +85,7 @@ const StripeCheckoutForm = ({ id, onClose }) => {
         amount,
         transactionsId: confirmResult.paymentIntent.id,
         payment_method: confirmResult.paymentIntent.payment_method_types?.[0],
+        status: 'succeeded'
       };
       console.log(paymentData)
 

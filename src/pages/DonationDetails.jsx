@@ -1,18 +1,21 @@
 import React, { useState } from 'react';
 import { Button, Modal, ModalHeader, ModalBody } from 'flowbite-react';
 import { FaPaw, FaCalendarAlt, FaUser, FaDonate } from 'react-icons/fa';
-import { useLoaderData } from 'react-router';
+import { useLoaderData, useNavigate } from 'react-router';
 import StripeCheckoutForm from '../components/StripeCheckoutForm';
 import { Elements } from '@stripe/react-stripe-js';
 import { loadStripe } from '@stripe/stripe-js';
+import { useAuth } from '../hooks/UseAuth';
 
 
 const DonationDetails = () => {
   const { data: donation } = useLoaderData();
+  const {user} = useAuth()
   const lastDate = new Date(donation.lastDate);
   const today = new Date();
   const daysRemaining = Math.ceil((lastDate - today) / (1000 * 60 * 60 * 24));
   const [openModal, setOpenModal] = useState(false);
+  const navigate = useNavigate()
    const stripePromise = loadStripe('pk_test_51RggLvCznRo03k4hoO7oBPA4corLAtWHbi3GUAWhAo93WobhaR9Iw32epBoagd1FnFgt8vRUKyTEpRpGIFq5fzib00WEvpvr8X ');
 
   return (
@@ -115,7 +118,7 @@ const DonationDetails = () => {
       </div>
 
       {/* Modal */}
-      <Modal show={openModal} size="md" onClose={() => setOpenModal(false)} popup>
+     {user ? ( <Modal show={openModal} size="md" onClose={() => setOpenModal(false)} popup>
         <ModalHeader />
         <ModalBody>
           <div className="text-center">
@@ -125,7 +128,7 @@ const DonationDetails = () => {
            
           </div>
         </ModalBody>
-      </Modal>
+      </Modal>) :  navigate('/login')}
     </div>
   );
 };

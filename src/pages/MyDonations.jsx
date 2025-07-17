@@ -17,10 +17,12 @@ const MyDonations = () => {
   const AxiosSecure = UseAxiosSecure();
   const [sorting, setSorting] = useState([]);
   const [filterInput, setFilterInput] = useState("");
-  const [processingRefund, setProcessingRefund] = useState(null);
-  
 
-  const { data: donations = [], isLoading,refetch } = useQuery({
+  const {
+    data: donations = [],
+    isLoading,
+    refetch,
+  } = useQuery({
     queryKey: ["donations", user?.email],
     queryFn: async () => {
       const res = await AxiosSecure.get(`/mydonations?email=${user?.email}`);
@@ -28,44 +30,42 @@ const MyDonations = () => {
     },
     enabled: !!user?.email,
   });
- const handleRefund = async (donationId) => {
+  const handleRefund = async (donationId) => {
     try {
       // SweetAlert confirmation
       const result = await Swal.fire({
-        title: 'Confirm Refund',
+        title: "Confirm Refund",
         text: "This will permanently remove your donation from the campaign",
-        icon: 'question',
+        icon: "question",
         showCancelButton: true,
-        confirmButtonColor: '#d33',
-        cancelButtonColor: '#3085d6',
-        confirmButtonText: 'Yes, process refund',
-        cancelButtonText: 'Cancel',
-        reverseButtons: true
+        confirmButtonColor: "#d33",
+        cancelButtonColor: "#3085d6",
+        confirmButtonText: "Yes, process refund",
+        cancelButtonText: "Cancel",
+        reverseButtons: true,
       });
 
       if (!result.isConfirmed) return;
-
-      setProcessingRefund(donationId);
 
       // Same DELETE endpoint
       const res = await AxiosSecure.delete(`/donations/${donationId}/refund`);
 
       if (res.data.success) {
         await Swal.fire(
-          'Success!',
-          'Your donation has been refunded and removed from the campaign.',
-          'success'
+          "Success!",
+          "Your donation has been refunded and removed from the campaign.",
+          "success"
         );
         // Refresh data
         refetch();
       } else {
-        throw new Error(res.data.message || 'Refund failed');
+        throw new Error(res.data.message || "Refund failed");
       }
     } catch (error) {
       await Swal.fire(
-        'Error',
-        error.message || 'Failed to process refund',
-        'error'
+        "Error",
+        error.message || "Failed to process refund",
+        "error"
       );
     } finally {
       setProcessingRefund(null);
@@ -127,32 +127,30 @@ const MyDonations = () => {
         cell: ({ row }) => (
           <span
             className={`px-2 py-1 rounded-full text-xs font-medium ${
-              row.original.status === "succeeded"
+              row.original.status
                 ? "bg-green-100 text-green-800"
                 : "bg-yellow-100 text-yellow-800"
             }`}
           >
-            {"succeeded"}
+            {row.original.status}
           </span>
         ),
       },
-     {
-      accessorKey: "actions",
-      header: "Actions",
-      cell: ({ row }) => (
-        <button
-          onClick={() => handleRefund(row.original.donationId)}
-          disabled={processingRefund === row.original.donationId}
-          className={`px-3 py-1 rounded text-sm cursor-pointer ${
-            processingRefund === row.original.donationId
-              ? 'bg-gray-200 text-gray-600'
-              : 'bg-red-500 text-white hover:bg-red-600'
-          }`}
-        >
-          {processingRefund === row.original.donationId ? 'Processing...' : 'Refund'}
-        </button>
-      )
-    }
+      {
+        accessorKey: "actions",
+        header: "Actions",
+        cell: ({ row }) => {
+          
+          return (
+            <button
+              onClick={() => handleRefund(row.original._id)}
+             
+            >
+           Refund
+            </button>
+          );
+        },
+      },
     ],
     []
   );

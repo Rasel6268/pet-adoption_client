@@ -25,6 +25,7 @@ import AdminRoute from "./AdminRoute";
 import EditCampaign from "../pages/EditCampaign";
 import UpdatePet from "../pages/UpdatePet";
 import AllDonationCampaign from "../pages/admin/AllDonationCampaign";
+import PrivateRoute from "./PrivateRoute";
 
 const axiosSecure = UseAxiosSecure()
 export const router = createBrowserRouter([{
@@ -67,7 +68,7 @@ export const router = createBrowserRouter([{
         {
             path:'/edit_campaign/:id',
             loader:({params})=> axiosSecure.get(`/detailsCampaign/${params.id}`),
-            element:<EditCampaign></EditCampaign>
+            element: <PrivateRoute><EditCampaign></EditCampaign></PrivateRoute>
         }
     ]
 
@@ -78,28 +79,28 @@ export const router = createBrowserRouter([{
     children: [
         {
             path:'/dashboard',
-            element: <Dashboard></Dashboard>,
+            element: <PrivateRoute><Dashboard></Dashboard></PrivateRoute>,
            
         },
         {
              path:"/dashboard/addpet",
-             element: <PetForm></PetForm>
+             element: <PrivateRoute><PetForm></PetForm></PrivateRoute>
         },
         {
             path:'dashboard/mypet',
-            element: <PetAdoptionTable></PetAdoptionTable>
+            element: <PrivateRoute><PetAdoptionTable></PetAdoptionTable></PrivateRoute>
         },
         {
             path:'/dashboard/createDonation',
-            element:<CreateDonation></CreateDonation>
+            element: <PrivateRoute><CreateDonation></CreateDonation></PrivateRoute>
         },
         {
             path:'/dashboard/mydonationcampaign',
-            element:<MyDonationCampaigns></MyDonationCampaigns>
+            element: <PrivateRoute>:<MyDonationCampaigns></MyDonationCampaigns></PrivateRoute>
         },
         {
           path:'/dashboard/adoptionRequest',
-          element: <AdoptionRequestsTable></AdoptionRequestsTable>
+          element: <PrivateRoute><AdoptionRequestsTable></AdoptionRequestsTable></PrivateRoute>
         },
         {
             path:'/dashboard/user',
@@ -111,11 +112,11 @@ export const router = createBrowserRouter([{
         },
         {
             path:'/dashboard/payment/:id',
-            element: <Payment></Payment>
+            element: <PrivateRoute><Payment></Payment></PrivateRoute>
         },
         {
             path:'/dashboard/mydonation',
-            element: <MyDonations></MyDonations>
+            element: <PrivateRoute><MyDonations></MyDonations></PrivateRoute>
         },
         {
             path:'/dashboard/alldonation',
@@ -124,11 +125,11 @@ export const router = createBrowserRouter([{
         {
             path:'/updatePet/:id',
             loader:({params})=> axiosSecure.get(`/pet_details/${params.id}`) ,
-            element: <UpdatePet></UpdatePet>
+            element: <PrivateRoute><UpdatePet></UpdatePet></PrivateRoute>
         },
         {
             path:'/dashboard/allDonationCampaign',
-            element:<AllDonationCampaign></AllDonationCampaign>
+            element:<AdminRoute><AllDonationCampaign></AllDonationCampaign></AdminRoute>
         }
     ]
 }
