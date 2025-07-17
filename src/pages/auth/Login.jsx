@@ -2,13 +2,14 @@ import React from "react";
 import { FaPaw, FaGoogle, FaGithub } from "react-icons/fa";
 import { useAuth } from "../../hooks/UseAuth";
 import { toast } from "react-toastify";
-import { GoogleAuthProvider, signInWithPopup } from "firebase/auth";
+import { GithubAuthProvider, GoogleAuthProvider, signInWithPopup } from "firebase/auth";
 import { auth } from "../../firebaseConfig/firebaseConfig";
 import { useLocation, useNavigate } from "react-router";
 
 const LoginPage = () => {
   const { userLogin } = useAuth();
   const googleProvider = new GoogleAuthProvider();
+  const provider = new GithubAuthProvider();
   const location = useLocation();
   const navigate = useNavigate();
 
@@ -39,6 +40,16 @@ const LoginPage = () => {
         toast.error(error.message);
       });
   };
+  const handleGitHubLogin = () => {
+    signInWithPopup(auth, provider)
+      .then(() => {
+        toast.success("GitHub login successful!");
+        navigate(location.state?.from || "/");
+      })
+      .catch((error) => {
+        toast.error(error.message);
+      });
+  };
   return (
     <div className="min-h-screen bg-gradient-to-br from-primary/10 to-secondary/10 flex items-center justify-center p-4">
       <div className="bg-white rounded-xl shadow-lg p-8 w-full max-w-md">
@@ -63,7 +74,7 @@ const LoginPage = () => {
             <FaGoogle className="text-lg" />
             Continue with Google
           </button>
-          <button className="btn btn-outline gap-2">
+          <button onClick={handleGitHubLogin} className="btn btn-outline gap-2">
             <FaGithub className="text-lg" />
             Continue with GitHub
           </button>

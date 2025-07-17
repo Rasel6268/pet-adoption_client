@@ -11,6 +11,7 @@ import {
 } from "react-icons/fa";
 import { useAuth } from "../../hooks/UseAuth";
 import {
+  GithubAuthProvider,
   GoogleAuthProvider,
   signInWithPopup,
   updateProfile,
@@ -30,6 +31,7 @@ const RegisterPage = () => {
   const [Image, setImage] = useState(null);
   const { userRegister } = useAuth();
   const googleProvider = new GoogleAuthProvider();
+  const provider = new GithubAuthProvider();
   const navigate = useNavigate();
   const axiosInstance = UseAxios();
 
@@ -83,6 +85,30 @@ const RegisterPage = () => {
     })
     
 };
+const handleGitHubLogin = () => {
+ 
+    signInWithPopup(auth, provider).then((result) => {
+      
+      const user = result.user;
+     
+      const userInfo = {
+        name: user.displayName,
+        email: user.email,
+        role: "user",
+        created_at: new Date().toISOString()
+      };
+      console.log(userInfo)
+      
+      axiosInstance.post("/user_store", userInfo);
+      
+    }).then(()=>{
+      navigate("/");
+      toast.success('Register successfull')
+    }).catch(err =>{
+      toast.error(err.message)
+      console.log(err)
+    })
+};
 
   const imageHandler = async (e) => {
     const image = e.target.files[0];
@@ -123,7 +149,7 @@ const RegisterPage = () => {
             <FaGoogle className="text-lg" />
             Continue with Google
           </button>
-          <button className="btn btn-outline gap-2">
+          <button onClick={handleGitHubLogin} className="btn btn-outline gap-2">
             <FaGithub className="text-lg" />
             Continue with GitHub
           </button>
