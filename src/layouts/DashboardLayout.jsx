@@ -55,6 +55,7 @@ const DashboardLayout = () => {
     { name: 'Users', icon: <FiUsers />, path: '/dashboard/user', roles: ['admin'] },
     { name: 'All pets', icon: <FiUsers />, path: '/dashboard/all_pets', roles: ['admin'] },
     { name: 'All Donation', icon: <FiUsers />, path: '/dashboard/alldonation', roles: ['admin'] },
+    { name: 'All Campaign', icon: <FiUsers />, path: '/dashboard/allDonationCampaign', roles: ['admin'] },
     { name: 'Settings', icon: <FiSettings />, path: '/admin/settings', roles: ['admin'] },
   ];
 

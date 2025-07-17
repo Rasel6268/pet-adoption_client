@@ -24,6 +24,7 @@ import Forbidden from "../pages/forbidden/Forbidden";
 import AdminRoute from "./AdminRoute";
 import EditCampaign from "../pages/EditCampaign";
 import UpdatePet from "../pages/UpdatePet";
+import AllDonationCampaign from "../pages/admin/AllDonationCampaign";
 
 const axiosSecure = UseAxiosSecure()
 export const router = createBrowserRouter([{
@@ -124,6 +125,10 @@ export const router = createBrowserRouter([{
             path:'/updatePet/:id',
             loader:({params})=> axiosSecure.get(`/pet_details/${params.id}`) ,
             element: <UpdatePet></UpdatePet>
+        },
+        {
+            path:'/dashboard/allDonationCampaign',
+            element:<AllDonationCampaign></AllDonationCampaign>
         }
     ]
 }
