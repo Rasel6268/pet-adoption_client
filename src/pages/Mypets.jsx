@@ -1,4 +1,4 @@
-import { useQuery } from "@tanstack/react-query";
+import { useMutation, useQuery } from "@tanstack/react-query";
 import React, { useMemo, useState } from "react";
 import { useAuth } from "../hooks/UseAuth";
 import UseAxiosSecure from "../hooks/UseAxiosSecure";
@@ -9,6 +9,9 @@ import {
   getSortedRowModel,
   flexRender,
 } from "@tanstack/react-table";
+import { Link } from "react-router";
+import Swal from "sweetalert2";
+import { toast } from "react-toastify";
 
 const PetAdoptionTable = () => {
   const { user, loader } = useAuth();
@@ -29,6 +32,38 @@ const PetAdoptionTable = () => {
     },
     enabled: !!user?.email && !loader,
   });
+  const {mutate: deletePet } = useMutation({
+    mutationFn: async (id) => {
+      const res = await AxiosSecure.delete(`/delete_pet/${id}`);
+      
+      return res.data;
+    },
+    onSuccess: (data) => {
+      
+      if (data?.success) {
+        toast.success(data.message);
+        refetch();
+      }
+    },
+    onError: (err) => {
+      toast.error(err.response?.data?.message || "Failed to delete pet.");
+    },
+  });
+  const petDeletehandler = (id) => {
+    Swal.fire({
+      title: "Are you sure?",
+      text: "You won't be able to undo this!",
+      icon: "warning",
+      showCancelButton: true,
+      confirmButtonColor: "#d33",
+      cancelButtonColor: "#3085d6",
+      confirmButtonText: "Yes, delete it!",
+    }).then((result) => {
+      if (result.isConfirmed) {
+        deletePet(id);
+      }
+    });
+  };
 
   const columns = useMemo(
     () => [
@@ -44,11 +79,8 @@ const PetAdoptionTable = () => {
           <div className="flex-shrink-0 h-12 w-12">
             <img
               className="h-full w-full rounded-lg object-cover shadow-sm border border-gray-200 hover:shadow-md transition-shadow"
-              src={row.original.image || "https://via.placeholder.com/150"}
+              src={row.original.image }
               alt={row.original.name}
-              onError={(e) => {
-                e.target.src = "https://via.placeholder.com/150";
-              }}
             />
           </div>
         ),
@@ -97,7 +129,8 @@ const PetAdoptionTable = () => {
         header: "Actions",
         cell: ({ row }) => (
           <div className="flex justify-end space-x-2">
-            <button
+            <Link
+              to={`/updatePet/${row.original._id}`}
               className="px-3 py-1 cursor-pointer bg-blue-500 text-white rounded-md hover:bg-blue-600 transition-colors text-xs font-medium shadow-sm hover:shadow-md"
               title="Edit pet details"
             >
@@ -115,8 +148,9 @@ const PetAdoptionTable = () => {
                   d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"
                 />
               </svg>
-            </button>
+            </Link>
             <button
+              onClick={() => petDeletehandler(row.original._id)}
               className="px-3 py-1 cursor-pointer bg-red-500 text-white rounded-md hover:bg-red-600 transition-colors text-xs font-medium shadow-sm hover:shadow-md"
               title="Remove pet"
             >

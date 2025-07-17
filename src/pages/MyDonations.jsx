@@ -2,6 +2,7 @@ import { useQuery } from "@tanstack/react-query";
 import React, { useMemo, useState } from "react";
 import { useAuth } from "../hooks/UseAuth";
 import UseAxiosSecure from "../hooks/UseAxiosSecure";
+import { FiRefreshCw } from "react-icons/fi";
 import {
   useReactTable,
   getCoreRowModel,
@@ -9,14 +10,17 @@ import {
   getSortedRowModel,
   flexRender,
 } from "@tanstack/react-table";
+import Swal from "sweetalert2";
 
 const MyDonations = () => {
   const { user } = useAuth();
   const AxiosSecure = UseAxiosSecure();
   const [sorting, setSorting] = useState([]);
   const [filterInput, setFilterInput] = useState("");
+  const [processingRefund, setProcessingRefund] = useState(null);
+  
 
-  const { data: donations = [], isLoading } = useQuery({
+  const { data: donations = [], isLoading,refetch } = useQuery({
     queryKey: ["donations", user?.email],
     queryFn: async () => {
       const res = await AxiosSecure.get(`/mydonations?email=${user?.email}`);
@@ -24,6 +28,49 @@ const MyDonations = () => {
     },
     enabled: !!user?.email,
   });
+ const handleRefund = async (donationId) => {
+    try {
+      // SweetAlert confirmation
+      const result = await Swal.fire({
+        title: 'Confirm Refund',
+        text: "This will permanently remove your donation from the campaign",
+        icon: 'question',
+        showCancelButton: true,
+        confirmButtonColor: '#d33',
+        cancelButtonColor: '#3085d6',
+        confirmButtonText: 'Yes, process refund',
+        cancelButtonText: 'Cancel',
+        reverseButtons: true
+      });
+
+      if (!result.isConfirmed) return;
+
+      setProcessingRefund(donationId);
+
+      // Same DELETE endpoint
+      const res = await AxiosSecure.delete(`/donations/${donationId}/refund`);
+
+      if (res.data.success) {
+        await Swal.fire(
+          'Success!',
+          'Your donation has been refunded and removed from the campaign.',
+          'success'
+        );
+        // Refresh data
+        refetch();
+      } else {
+        throw new Error(res.data.message || 'Refund failed');
+      }
+    } catch (error) {
+      await Swal.fire(
+        'Error',
+        error.message || 'Failed to process refund',
+        'error'
+      );
+    } finally {
+      setProcessingRefund(null);
+    }
+  };
 
   const columns = useMemo(
     () => [
@@ -85,10 +132,27 @@ const MyDonations = () => {
                 : "bg-yellow-100 text-yellow-800"
             }`}
           >
-            { "succeeded"}
+            {"succeeded"}
           </span>
         ),
       },
+     {
+      accessorKey: "actions",
+      header: "Actions",
+      cell: ({ row }) => (
+        <button
+          onClick={() => handleRefund(row.original.donationId)}
+          disabled={processingRefund === row.original.donationId}
+          className={`px-3 py-1 rounded text-sm cursor-pointer ${
+            processingRefund === row.original.donationId
+              ? 'bg-gray-200 text-gray-600'
+              : 'bg-red-500 text-white hover:bg-red-600'
+          }`}
+        >
+          {processingRefund === row.original.donationId ? 'Processing...' : 'Refund'}
+        </button>
+      )
+    }
     ],
     []
   );
@@ -98,8 +162,12 @@ const MyDonations = () => {
     return donations.filter((donation) => {
       return (
         donation.donationId.toLowerCase().includes(filterInput.toLowerCase()) ||
-        donation.transactionsId.toLowerCase().includes(filterInput.toLowerCase()) ||
-        donation.payment_method.toLowerCase().includes(filterInput.toLowerCase())
+        donation.transactionsId
+          .toLowerCase()
+          .includes(filterInput.toLowerCase()) ||
+        donation.payment_method
+          .toLowerCase()
+          .includes(filterInput.toLowerCase())
       );
     });
   }, [donations, filterInput]);
@@ -137,7 +205,8 @@ const MyDonations = () => {
             My Donations
           </h1>
           <p className="text-sm text-gray-500 mt-1">
-            {donations.length} {donations.length === 1 ? "donation" : "donations"} in total
+            {donations.length}{" "}
+            {donations.length === 1 ? "donation" : "donations"} in total
           </p>
         </div>
         <div className="relative w-full md:w-64">
@@ -269,7 +338,10 @@ const MyDonations = () => {
                         key={cell.id}
                         className="px-6 py-4 whitespace-nowrap text-sm text-gray-700"
                       >
-                        {flexRender(cell.column.columnDef.cell, cell.getContext())}
+                        {flexRender(
+                          cell.column.columnDef.cell,
+                          cell.getContext()
+                        )}
                       </td>
                     ))}
                   </tr>
