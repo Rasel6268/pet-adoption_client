@@ -6,7 +6,7 @@ import UseAxiosSecure from "../hooks/UseAxiosSecure";
 import { toast } from "react-toastify";
 import { useAuth } from "../hooks/UseAuth";
 import useImage from "../hooks/useCloudinaryImage";
-import { useLoaderData } from "react-router";
+import { useLoaderData, useNavigate } from "react-router";
 // import useImage from "../hooks/UseEmageApi";
 
 const petCategories = [
@@ -24,6 +24,7 @@ const UpdatePet = () => {
   const AxiosSecure = UseAxiosSecure()
   const {user} = useAuth()
   const {imageUrl:image, imageHandler} = useImage()
+  const navigate = useNavigate()
   const {data :pet} = useLoaderData()
   console.log(pet)
   const {
@@ -44,6 +45,7 @@ const UpdatePet = () => {
 
   AxiosSecure.put(`/update_pet/${pet._id}`, petInfo)
     .then(() => {
+      navigate('/dashboard/mypet')
       toast.success('Pet updated successfully!');
     })
     .catch((err) => {
@@ -199,9 +201,9 @@ const UpdatePet = () => {
       {/* Submit Button */}
       <button
         type="submit"
-        className="w-full py-2 px-4 bg-indigo-600 hover:bg-indigo-700 text-white font-semibold rounded-md shadow-sm transition duration-200"
+        className="w-full py-2 px-4 cursor-pointer bg-indigo-600 hover:bg-indigo-700 text-white font-semibold rounded-md shadow-sm transition duration-200"
       >
-        Submit Pet for Adoption
+        Update Pet for Adoption
       </button>
     </form>
   );

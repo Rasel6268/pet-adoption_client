@@ -35,6 +35,9 @@
     "react-select": "^5.10.1",
     "react-spinners": "^0.17.0",
     "react-toastify": "^11.0.5",
+    "slate": "^0.117.2",
+    "slate-history": "^0.113.1",
+    "slate-react": "^0.117.4",
     "sweetalert2": "^11.22.2",
     "swiper": "^11.2.10",
     "tailwindcss": "^4.1.11"

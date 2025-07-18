@@ -16,6 +16,7 @@ const DonationDetails = () => {
   const daysRemaining = Math.ceil((lastDate - today) / (1000 * 60 * 60 * 24));
   const [openModal, setOpenModal] = useState(false);
   const navigate = useNavigate()
+  
    const stripePromise = loadStripe('pk_test_51RggLvCznRo03k4hoO7oBPA4corLAtWHbi3GUAWhAo93WobhaR9Iw32epBoagd1FnFgt8vRUKyTEpRpGIFq5fzib00WEvpvr8X ');
 
   return (
