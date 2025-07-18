@@ -1,9 +1,20 @@
 import React, { useState } from "react";
 import { Link, Outlet } from "react-router";
 import {
-  FiHome, FiPackage, FiUsers, FiSettings, FiHeart, FiPlus,
-  FiList, FiShoppingCart, FiLogOut, FiCreditCard, FiBell,
-  FiUser, FiMenu, FiDollarSign,
+  FiHome,
+  FiPackage,
+  FiUsers,
+  FiSettings,
+  FiHeart,
+  FiPlus,
+  FiList,
+  FiShoppingCart,
+  FiLogOut,
+  FiCreditCard,
+  FiBell,
+  FiUser,
+  FiMenu,
+  FiDollarSign,
 } from "react-icons/fi";
 import { FaAngleDown, FaAngleUp } from "react-icons/fa";
 import useUserRole from "../hooks/useUserRole";
@@ -30,37 +41,85 @@ const DashboardLayout = () => {
   };
 
   const navItems = [
-    { name: 'Home', icon: <FiHome />, path: '/', roles: ['admin', 'user'] },
-    { name: 'Dashboard', icon: <FiHome />, path: '/dashboard', roles: ['admin', 'user'] },
+    { name: "Home", icon: <FiHome />, path: "/", roles: ["admin", "user"] },
     {
-      name: 'Pets',
+      name: "Dashboard",
+      icon: <FiHome />,
+      path: "/dashboard",
+      roles: ["admin", "user"],
+    },
+    {
+      name: "Pets",
       icon: <FiHeart />,
-      roles: ['user','admin'],
+      roles: ["user", "admin"],
       subItems: [
-        { name: 'Add a Pet', icon: <FiPlus />, path: '/dashboard/addpet' },
-        { name: 'My Pets', icon: <FiList />, path: '/dashboard/mypet' },
+        { name: "Add a Pet", icon: <FiPlus />, path: "/dashboard/addpet" },
+        { name: "My Pets", icon: <FiList />, path: "/dashboard/mypet" },
       ],
     },
     {
-      name: 'Donations Campaign',
+      name: "Donations Campaign",
       icon: <FiDollarSign />,
-      roles: ['user','admin'],
+      roles: ["user", "admin"],
       subItems: [
-        { name: 'Create Campaign', icon: <FiPlus />, path: '/dashboard/createDonation' },
-        { name: 'My Campaigns', icon: <FiList />, path: '/dashboard/mydonationcampaign' },
+        {
+          name: "Create Campaign",
+          icon: <FiPlus />,
+          path: "/dashboard/createDonation",
+        },
+        {
+          name: "My Campaigns",
+          icon: <FiList />,
+          path: "/dashboard/mydonationcampaign",
+        },
       ],
     },
-    { name: 'My Donations', icon: <FiCreditCard />, path: '/dashboard/mydonation', roles: ['user','admin'] },
-    { name: 'Adoption Request', icon: <FiShoppingCart />, path: '/dashboard/adoptionRequest', roles: ['user',"admin"] },
-    { name: 'Users', icon: <FiUsers />, path: '/dashboard/user', roles: ['admin'] },
-    { name: 'All pets', icon: <FiUsers />, path: '/dashboard/all_pets', roles: ['admin'] },
-    { name: 'All Donation', icon: <FiUsers />, path: '/dashboard/alldonation', roles: ['admin'] },
-    { name: 'All Campaign', icon: <FiUsers />, path: '/dashboard/allDonationCampaign', roles: ['admin'] },
-    { name: 'Settings', icon: <FiSettings />, path: '/admin/settings', roles: ['admin'] },
+    {
+      name: "My Donations",
+      icon: <FiCreditCard />,
+      path: "/dashboard/mydonation",
+      roles: ["user", "admin"],
+    },
+    {
+      name: "Adoption Request",
+      icon: <FiShoppingCart />,
+      path: "/dashboard/adoptionRequest",
+      roles: ["user", "admin"],
+    },
+    {
+      name: "Users",
+      icon: <FiUsers />,
+      path: "/dashboard/user",
+      roles: ["admin"],
+    },
+    {
+      name: "All pets",
+      icon: <FiUsers />,
+      path: "/dashboard/all_pets",
+      roles: ["admin"],
+    },
+    {
+      name: "All Donation",
+      icon: <FiUsers />,
+      path: "/dashboard/alldonation",
+      roles: ["admin"],
+    },
+    {
+      name: "All Campaign",
+      icon: <FiUsers />,
+      path: "/dashboard/allDonationCampaign",
+      roles: ["admin"],
+    },
+    {
+      name: "Settings",
+      icon: <FiSettings />,
+      path: "/admin/settings",
+      roles: ["admin"],
+    },
   ];
 
-  const filteredNavItems = navItems.filter(item =>
-    !item.roles || item.roles.includes(role)
+  const filteredNavItems = navItems.filter(
+    (item) => !item.roles || item.roles.includes(role)
   );
 
   return (
@@ -73,10 +132,15 @@ const DashboardLayout = () => {
         <header className="sticky top-0 z-50 bg-white shadow-sm border-b border-gray-100">
           <div className="navbar px-6">
             <div className="flex-1">
-              <label htmlFor="my-drawer" className="btn btn-ghost lg:hidden mr-2 p-2">
+              <label
+                htmlFor="my-drawer"
+                className="btn btn-ghost lg:hidden mr-2 p-2"
+              >
                 <FiMenu className="h-5 w-5 text-gray-600" />
               </label>
-              <h1 className="text-xl font-semibold text-gray-800">Dashboard Overview</h1>
+              <h1 className="text-xl font-semibold text-gray-800">
+                Dashboard Overview
+              </h1>
             </div>
 
             <div className="flex-none gap-4">
@@ -90,15 +154,23 @@ const DashboardLayout = () => {
               </div>
 
               <div className="dropdown dropdown-end">
-                <div tabIndex={0} className="flex items-center gap-2 cursor-pointer">
+                <div
+                  tabIndex={0}
+                  className="flex items-center gap-2 cursor-pointer"
+                >
                   <div className="avatar placeholder">
                     <div className="bg-gradient-to-r from-indigo-500 to-purple-600 text-white rounded-full w-9 h-9 flex items-center justify-center">
                       <span className="text-sm font-medium">U</span>
                     </div>
                   </div>
-                  <span className="hidden md:inline-block text-sm font-medium capitalize">{role}</span>
+                  <span className="hidden md:inline-block text-sm font-medium capitalize">
+                    {role}
+                  </span>
                 </div>
-                <ul tabIndex={0} className="dropdown-content menu p-2 shadow-lg bg-white rounded-box w-56 mt-2 border border-gray-100 divide-y divide-gray-100">
+                <ul
+                  tabIndex={0}
+                  className="dropdown-content menu p-2 shadow-lg bg-white rounded-box w-56 mt-2 border border-gray-100 divide-y divide-gray-100"
+                >
                   <li>
                     <a className="text-sm hover:bg-gray-50">
                       <FiUser className="mr-2 text-gray-500" />
@@ -141,7 +213,8 @@ const DashboardLayout = () => {
                 <FiPackage className="text-white text-lg" />
               </div>
               <h2 className="text-2xl font-bold text-gray-800">
-                Pet<span className="text-indigo-600">Care</span>
+                Pawfect
+                <span className="text-indigo-600">Homes</span>
               </h2>
             </div>
             <p className="text-xs text-gray-500 mt-2">Premium Pet Management</p>
@@ -159,12 +232,19 @@ const DashboardLayout = () => {
                     <span className="ml-3">{item.name}</span>
                   </Link>
                 ) : (
-                  <details open={openDropdowns[item.name]} onClick={() => toggleDropdown(item.name)}>
+                  <details
+                    open={openDropdowns[item.name]}
+                    onClick={() => toggleDropdown(item.name)}
+                  >
                     <summary className="flex items-center p-3 rounded-lg hover:bg-indigo-50 text-gray-700 hover:text-indigo-600 transition-colors cursor-pointer">
                       <span className="text-lg">{item.icon}</span>
                       <span className="ml-3 flex-1">{item.name}</span>
                       <span className="text-sm">
-                        {openDropdowns[item.name] ? <FaAngleUp /> : <FaAngleDown />}
+                        {openDropdowns[item.name] ? (
+                          <FaAngleUp />
+                        ) : (
+                          <FaAngleDown />
+                        )}
                       </span>
                     </summary>
                     <ul className="ml-8 mt-1 space-y-1 pl-2 border-l-2 border-indigo-200">
@@ -194,7 +274,9 @@ const DashboardLayout = () => {
                 </div>
               </div>
               <div>
-                <p className="text-sm font-medium text-gray-900 capitalize">{role} User</p>
+                <p className="text-sm font-medium text-gray-900 capitalize">
+                  {role} User
+                </p>
                 <p className="text-xs text-gray-500">admin@petcare.com</p>
               </div>
             </div>

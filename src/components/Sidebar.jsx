@@ -57,7 +57,7 @@ const Sidebar = ({ isOpen, toggleSidebar }) => {
         {isOpen ? (
           <div className="flex items-center">
             <FiHeart className="text-2xl mr-2" />
-            <h1 className="text-xl font-bold">PetCare Admin</h1>
+            <h1 className="text-xl font-bold">Pawfect Homes Admin</h1>
           </div>
         ) : (
           <FiHeart className="text-2xl mx-auto" />
