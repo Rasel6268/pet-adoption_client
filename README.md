@@ -1,12 +1,62 @@
-# React + Vite
+Pet Adoption Platform
+📖 Overview
+Welcome to the Pet Adoption Platform, a full-featured web application built to connect compassionate individuals with pets in need of a loving home. Users can browse adoptable pets, support donation campaigns, and manage all their activities from a personalized dashboard. Admins can manage users, campaigns, and content through secure moderation tools.
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+🚀 Features
+👤 User Features
+🐶 Pet Adoption System: Browse, filter, and adopt pets through an intuitive and user-friendly interface.
 
-Currently, two official plugins are available:
+💖 Donation Campaigns: View and support campaigns that help pets in need, with secure Stripe integration.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+📊 User Dashboard: Track your pets, donations, and adoption requests from one convenient place.
 
-## Expanding the ESLint configuration
+🔐 Authentication: Secure login using Email/Password or social providers like Google, Facebook, and GitHub.
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+📱 Responsive Design: Fully optimized for desktops, tablets, and mobile devices.
+
+🛠️ Admin Features
+👥 User Management: View, search, and promote users to admin roles.
+
+🐾 Content Management: Add, update, or remove pets and donation campaigns.
+
+🚫 Moderation Tools: Approve, pause, or delete inappropriate or inactive listings.
+
+🧰 Technologies Used
+🔧 Frontend
+React.js
+
+Tailwind CSS
+
+Formik – form handling
+
+TanStack Table – data tables
+
+Stripe – secure donation payment integration
+
+🖥️ Backend
+Firebase Authentication
+
+Firebase Firestore – NoSQL cloud database
+
+JWT – JSON Web Tokens for secure authorization
+
+Cloudinary / ImgBB – image hosting and management
+
+🌍 Deployment
+Frontend: Firebase
+
+Backend:Vercel
+
+⚙️ Installation
+📦 Prerequisites
+Node.js (v16 or later)
+
+npm or Yarn
+
+Firebase account (for auth + backend)
+
+Stripe account (for donation payments)
+
+Cloudinary or ImgBB account (for pet image uploads)
+
+🛠️ Setup Instructions
