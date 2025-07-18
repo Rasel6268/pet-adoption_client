@@ -12,6 +12,7 @@ import {
 import { Link } from "react-router";
 import Swal from "sweetalert2";
 import { toast } from "react-toastify";
+import { update } from "lodash";
 
 const PetAdoptionTable = () => {
   const { user, loader } = useAuth();
@@ -32,14 +33,13 @@ const PetAdoptionTable = () => {
     },
     enabled: !!user?.email && !loader,
   });
-  const {mutate: deletePet } = useMutation({
+  const { mutate: deletePet } = useMutation({
     mutationFn: async (id) => {
       const res = await AxiosSecure.delete(`/delete_pet/${id}`);
-      
+
       return res.data;
     },
     onSuccess: (data) => {
-      
       if (data?.success) {
         toast.success(data.message);
         refetch();
@@ -79,7 +79,7 @@ const PetAdoptionTable = () => {
           <div className="flex-shrink-0 h-12 w-12">
             <img
               className="h-full w-full rounded-lg object-cover shadow-sm border border-gray-200 hover:shadow-md transition-shadow"
-              src={row.original.image }
+              src={row.original.image}
               alt={row.original.name}
             />
           </div>
@@ -170,6 +170,7 @@ const PetAdoptionTable = () => {
               </svg>
             </button>
             <button
+              onClick={() => updateStatus(row.original._id)}
               className={`px-3 py-1 cursor-pointer rounded-md transition-colors text-xs font-medium shadow-sm hover:shadow-md flex items-center gap-1 ${
                 row.original.adopted
                   ? "bg-gray-200 text-gray-700"
@@ -195,7 +196,7 @@ const PetAdoptionTable = () => {
                       d="M18.364 5.636l-3.536 3.536m0 5.656l3.536 3.536M9.172 9.172L5.636 5.636m3.536 9.192l-3.536 3.536M21 12a9 9 0 11-18 0 9 9 0 0118 0z"
                     />
                   </svg>
-                  Undo
+                  Adopted
                 </>
               ) : (
                 <>
@@ -213,7 +214,7 @@ const PetAdoptionTable = () => {
                       d="M5 13l4 4L19 7"
                     />
                   </svg>
-                  Adopt
+                  Not Adopted
                 </>
               )}
             </button>

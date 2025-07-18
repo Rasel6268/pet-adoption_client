@@ -49,16 +49,15 @@ const AllPets = () => {
       }
     });
   };
-
-  const handleUpdateStatus = async (id, status) => {
+  const handleAdopt = async (id) => {
+    console.log(id);
     try {
-      const { data } = await axiosSecure.patch(`/pet/${id}`, { status });
-      if (data.modifiedCount > 0) {
-        toast.success(`Pet status updated to ${status}`);
-        refetch();
-      }
+      await axiosSecure.patch(`/pets/${id}/adopt`);
+      
+      toast.success("Pet marked as adopted!");
+      refetch();
     } catch (error) {
-      toast.error("Failed to update status");
+      toast.error("Failed to mark as adopted.");
       console.error(error);
     }
   };
@@ -174,25 +173,22 @@ const AllPets = () => {
                     >
                       <FaTrash className="inline" />
                     </button>
-                    {!pet.adopted && (
-                      <>
-                        <button
-                          onClick={() => handleUpdateStatus(pet._id, "adopted")}
-                          className="text-green-600 cursor-pointer hover:text-green-900"
-                          title="Mark as Adopted"
-                        >
-                          <FaCheck className="inline" />
-                        </button>
-                        <button
-                          onClick={() =>
-                            handleUpdateStatus(pet._id, "rejected")
-                          }
-                          className="text-red-600 cursor-pointer hover:text-red-900"
-                          title="Reject"
-                        >
-                          <FaTimes className="inline" />
-                        </button>
-                      </>
+                    {!pet.adopted ? (
+                      <button
+                        onClick={() => handleAdopt(pet._id)}
+                        className="px-3 py-1 rounded-md text-sm font-semibold shadow-sm cursor-pointer flex items-center gap-1 bg-green-500 text-white hover:bg-green-600"
+                      >
+                        <FaCheck />
+                        Mark as Adopted
+                      </button>
+                    ) : (
+                      <button
+                        className="px-3 py-1 rounded-md text-sm font-semibold shadow-sm cursor-default flex items-center gap-1 bg-green-100 text-green-700"
+                        disabled
+                      >
+                        <FaCheck className="text-green-600" />
+                        Adopted
+                      </button>
                     )}
                   </div>
                 </td>
