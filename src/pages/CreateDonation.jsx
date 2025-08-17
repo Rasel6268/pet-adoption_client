@@ -35,7 +35,7 @@ const CreateDonation = () => {
   };
 
   return (
-    <div className="min-h-screen bg-gray-50 py-8 px-4 sm:px-6 lg:px-8">
+    <div className="min-h-screen  py-8 px-4 sm:px-6 lg:px-8">
       <div className="max-w-2xl mx-auto">
         <form onSubmit={handleSubmit(onSubmit)}>
           <div className="bg-white rounded-lg shadow-md overflow-hidden border border-gray-200">
