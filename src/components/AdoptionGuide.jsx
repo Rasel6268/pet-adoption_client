@@ -1,9 +1,11 @@
 import React, { useState } from 'react';
 import { motion } from 'framer-motion';
 import { FaPaw, FaFileAlt, FaHome, FaHeart, FaCheck } from 'react-icons/fa';
+import { isDark } from '../hooks/isDark';
 
 const AdoptionGuide = () => {
   const [activeStep, setActiveStep] = useState(0);
+  const {isDarkMode} = isDark()
 
   const steps = [
     {
@@ -33,42 +35,88 @@ const AdoptionGuide = () => {
   ];
 
   return (
-    <section className="py-16 bg-white">
+ <section
+      className={`py-16 transition-colors duration-300 ${
+        isDarkMode ? "bg-gray-900" : "bg-white"
+      }`}
+    >
       <div className="container mx-auto px-4">
-        <motion.div 
+        {/* Header */}
+        <motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.5 }}
           viewport={{ once: true }}
           className="text-center mb-12"
         >
-          <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-4">
-            Simple <span className="text-primary">Adoption</span> Process
+          <h2
+            className={`text-3xl md:text-4xl font-bold mb-4 ${
+              isDarkMode ? "text-gray-100" : "text-gray-900"
+            }`}
+          >
+            Simple{" "}
+            <span className={isDarkMode ? "text-blue-400" : "text-primary"}>
+              Adoption
+            </span>{" "}
+            Process
           </h2>
-          <div className="w-20 h-1 bg-primary mx-auto mb-6"></div>
-          <p className="text-lg text-gray-600 max-w-2xl mx-auto">
-            Our streamlined process makes finding and adopting your perfect pet easier than ever
+          <div
+            className={`w-20 h-1 mx-auto mb-6 ${
+              isDarkMode ? "bg-blue-400" : "bg-primary"
+            }`}
+          ></div>
+          <p
+            className={`text-lg max-w-2xl mx-auto ${
+              isDarkMode ? "text-gray-400" : "text-gray-600"
+            }`}
+          >
+            Our streamlined process makes finding and adopting your perfect pet
+            easier than ever
           </p>
         </motion.div>
 
+        {/* Step Navigation */}
         <div className="max-w-4xl mx-auto">
-          {/* Step Navigation */}
           <div className="flex justify-between mb-8 relative">
-            <div className="absolute top-1/2 left-0 right-0 h-1 bg-gray-200 -z-10"></div>
+            <div
+              className={`absolute top-1/2 left-0 right-0 h-1 -z-10 ${
+                isDarkMode ? "bg-gray-700" : "bg-gray-200"
+              }`}
+            ></div>
             {steps.map((step, index) => (
               <button
                 key={index}
                 onClick={() => setActiveStep(index)}
-                className={`flex flex-col items-center ${index <= activeStep ? 'text-primary' : 'text-gray-400'}`}
+                className={`flex flex-col items-center ${
+                  index <= activeStep
+                    ? isDarkMode
+                      ? "text-blue-400"
+                      : "text-primary"
+                    : isDarkMode
+                    ? "text-gray-500"
+                    : "text-gray-400"
+                }`}
               >
                 <motion.div
                   whileHover={{ scale: 1.1 }}
-                  className={`w-12 h-12 rounded-full flex items-center justify-center mb-2 ${index <= activeStep ? 'bg-primary/10' : 'bg-gray-100'}`}
+                  className={`w-12 h-12 rounded-full flex items-center justify-center mb-2 ${
+                    index <= activeStep
+                      ? isDarkMode
+                        ? "bg-blue-500/20"
+                        : "bg-primary/10"
+                      : isDarkMode
+                      ? "bg-gray-800"
+                      : "bg-gray-100"
+                  }`}
                 >
                   {index < activeStep ? (
-                    <FaCheck className="text-primary" />
+                    <FaCheck
+                      className={isDarkMode ? "text-blue-400" : "text-primary"}
+                    />
                   ) : (
-                    <div className={index === activeStep ? 'text-primary' : ''}>
+                    <div
+                      className={index === activeStep ? "text-primary" : ""}
+                    >
                       {step.icon}
                     </div>
                   )}
@@ -84,22 +132,44 @@ const AdoptionGuide = () => {
             initial={{ opacity: 0, x: -20 }}
             animate={{ opacity: 1, x: 0 }}
             transition={{ duration: 0.3 }}
-            className="bg-gray-50 rounded-xl p-8 shadow-inner"
+            className={`rounded-xl p-8 shadow-inner transition-colors duration-300 ${
+              isDarkMode ? "bg-gray-800" : "bg-gray-50"
+            }`}
           >
             <div className="flex flex-col md:flex-row items-start">
               <div className="md:w-1/3 mb-6 md:mb-0">
-                <h3 className="text-2xl font-bold text-gray-900 mb-2">{steps[activeStep].title}</h3>
-                <div className="flex items-center text-gray-500">
-                  <span className="text-sm">Approx. time: {steps[activeStep].duration}</span>
+                <h3
+                  className={`text-2xl font-bold mb-2 ${
+                    isDarkMode ? "text-gray-100" : "text-gray-900"
+                  }`}
+                >
+                  {steps[activeStep].title}
+                </h3>
+                <div
+                  className={`flex items-center text-sm ${
+                    isDarkMode ? "text-gray-400" : "text-gray-500"
+                  }`}
+                >
+                  Approx. time: {steps[activeStep].duration}
                 </div>
               </div>
               <div className="md:w-2/3">
-                <p className="text-gray-700 mb-6">{steps[activeStep].content}</p>
+                <p
+                  className={`mb-6 ${
+                    isDarkMode ? "text-gray-300" : "text-gray-700"
+                  }`}
+                >
+                  {steps[activeStep].content}
+                </p>
                 {activeStep === steps.length - 1 ? (
                   <motion.button
                     whileHover={{ scale: 1.03 }}
                     whileTap={{ scale: 0.97 }}
-                    className="bg-primary hover:bg-primary-dark text-white font-medium py-2 px-6 rounded-full"
+                    className={`font-medium py-2 px-6 rounded-full transition ${
+                      isDarkMode
+                        ? "bg-blue-600 hover:bg-blue-700 text-white"
+                        : "bg-primary hover:bg-primary-dark text-white"
+                    }`}
                   >
                     Start Adoption Process
                   </motion.button>
@@ -108,7 +178,11 @@ const AdoptionGuide = () => {
                     whileHover={{ scale: 1.03 }}
                     whileTap={{ scale: 0.97 }}
                     onClick={() => setActiveStep(activeStep + 1)}
-                    className="bg-white text-primary border border-primary font-medium py-2 px-6 rounded-full"
+                    className={`font-medium py-2 px-6 rounded-full transition ${
+                      isDarkMode
+                        ? "bg-gray-700 text-blue-400 border border-blue-400 hover:bg-gray-600"
+                        : "bg-white text-primary border border-primary"
+                    }`}
                   >
                     Next Step
                   </motion.button>

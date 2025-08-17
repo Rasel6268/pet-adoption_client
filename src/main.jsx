@@ -6,6 +6,7 @@ import { router } from "./Routes/Router.jsx";
 import AuthProvider from "./context/auth/AuthProvider.jsx";
 import { ToastContainer } from "react-toastify";
 import {QueryClient, QueryClientProvider} from '@tanstack/react-query'
+import DarkMoodProvider from "./context/DarkMood/DarkMoodProvider.jsx";
 
 
 const queryClient = new QueryClient();
@@ -13,10 +14,12 @@ const queryClient = new QueryClient();
 createRoot(document.getElementById("root")).render(
   <StrictMode>
     <QueryClientProvider client={queryClient}>
-      <AuthProvider>
+      <DarkMoodProvider>
+        <AuthProvider>
         <RouterProvider router={router}></RouterProvider>
         <ToastContainer />
       </AuthProvider>
+      </DarkMoodProvider>
     </QueryClientProvider>
   </StrictMode>
 );

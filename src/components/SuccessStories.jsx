@@ -5,8 +5,12 @@ import { Swiper, SwiperSlide } from 'swiper/react';
 import { Autoplay, Pagination } from 'swiper/modules';
 import 'swiper/css';
 import 'swiper/css/pagination';
+import { isDark } from '../hooks/isDark';
+
 
 const SuccessStories = () => {
+   const { isDarkMode } = isDark();
+
   const stories = [
     {
       id: 1,
@@ -32,8 +36,13 @@ const SuccessStories = () => {
   ];
 
   return (
-    <section className="py-16 bg-gradient-to-br from-primary/5 to-primary/10">
+    <section
+      className={`py-16 transition-colors duration-300 ${
+        isDarkMode ? 'bg-gray-900 text-gray-100' : 'bg-gradient-to-br from-primary/5 to-primary/10 text-gray-900'
+      }`}
+    >
       <div className="container mx-auto px-4">
+        {/* Header */}
         <motion.div 
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -41,15 +50,16 @@ const SuccessStories = () => {
           viewport={{ once: true }}
           className="text-center mb-12"
         >
-          <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-4">
+          <h2 className={`text-3xl md:text-4xl font-bold mb-4 ${isDarkMode ? 'text-white' : 'text-gray-900'}`}>
             Happy <span className="text-primary">Tails</span>
           </h2>
           <div className="w-20 h-1 bg-primary mx-auto mb-6"></div>
-          <p className="text-lg text-gray-600 max-w-2xl mx-auto">
+          <p className={`text-lg max-w-2xl mx-auto ${isDarkMode ? 'text-gray-300' : 'text-gray-600'}`}>
             Hear from families who found their perfect companions through our platform
           </p>
         </motion.div>
 
+        {/* Swiper Stories */}
         <motion.div
           initial={{ opacity: 0 }}
           whileInView={{ opacity: 1 }}
@@ -63,12 +73,8 @@ const SuccessStories = () => {
             autoplay={{ delay: 6000 }}
             pagination={{ clickable: true }}
             breakpoints={{
-              768: {
-                slidesPerView: 2
-              },
-              1024: {
-                slidesPerView: 3
-              }
+              768: { slidesPerView: 2 },
+              1024: { slidesPerView: 3 }
             }}
             className="pb-12"
           >
@@ -76,10 +82,12 @@ const SuccessStories = () => {
               <SwiperSlide key={story.id}>
                 <motion.div 
                   whileHover={{ y: -10 }}
-                  className="bg-white rounded-xl shadow-lg p-8 h-full flex flex-col"
+                  className={`rounded-xl shadow-lg p-8 h-full flex flex-col transition-colors duration-300 ${
+                    isDarkMode ? 'bg-gray-800 text-gray-100' : 'bg-white text-gray-900'
+                  }`}
                 >
                   <FaQuoteLeft className="text-primary text-3xl mb-4" />
-                  <p className="text-gray-600 mb-6 italic">{story.quote}</p>
+                  <p className="mb-6 italic">{story.quote}</p>
                   <div className="mt-auto">
                     <div className="flex items-center mb-4">
                       <div className="w-12 h-12 rounded-full overflow-hidden mr-4">
@@ -90,8 +98,10 @@ const SuccessStories = () => {
                         />
                       </div>
                       <div>
-                        <h4 className="font-semibold text-gray-900">{story.author}</h4>
-                        <div className="flex items-center text-sm text-gray-500">
+                        <h4 className={`font-semibold ${isDarkMode ? 'text-white' : 'text-gray-900'}`}>
+                          {story.author}
+                        </h4>
+                        <div className={`flex items-center text-sm ${isDarkMode ? 'text-gray-400' : 'text-gray-500'}`}>
                           <FaPaw className="mr-1 text-primary" />
                           {story.pet}
                         </div>
@@ -104,6 +114,7 @@ const SuccessStories = () => {
           </Swiper>
         </motion.div>
 
+        {/* Share Button */}
         <div className="text-center mt-8">
           <motion.button
             whileHover={{ scale: 1.05 }}

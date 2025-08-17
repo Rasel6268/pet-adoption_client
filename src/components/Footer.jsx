@@ -2,10 +2,19 @@ import React from 'react';
 import { motion } from 'framer-motion';
 import { FaFacebook, FaTwitter, FaInstagram, FaPaw, FaPhone, FaEnvelope, FaMapMarkerAlt } from 'react-icons/fa';
 import { Link } from 'react-router';
+import { isDark } from '../hooks/isDark';
+
 
 const Footer = () => {
+  const { isDarkMode } = isDark();
+
+  const bgColor = isDarkMode ? 'bg-gray-900' : 'bg-white';
+  const textColor = isDarkMode ? 'text-gray-100' : 'text-gray-800';
+  const subTextColor = isDarkMode ? 'text-gray-400' : 'text-gray-600';
+  const borderColor = isDarkMode ? 'border-gray-700' : 'border-gray-200';
+
   return (
-    <footer className="bg-white text-gray-800 pt-16 pb-8 border-t border-gray-200">
+    <footer className={`${bgColor} ${textColor} pt-16 pb-8 border-t ${borderColor}`}>
       <div className="container mx-auto px-4">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 mb-12">
           
@@ -18,31 +27,19 @@ const Footer = () => {
           >
             <div className="flex items-center mb-4">
               <FaPaw className="text-primary text-3xl mr-2" />
-              <span className="text-2xl font-bold text-gray-900">Pawfect Homes</span>
+              <span className="text-2xl font-bold">Pawfect Homes</span>
             </div>
-            <p className="text-gray-600 mb-4">
+            <p className={`${subTextColor} mb-4`}>
               Connecting loving families with pets in need since 2023. Our mission is to make pet adoption accessible, safe, and rewarding.
             </p>
             <div className="flex space-x-4">
-              <motion.a 
-                whileHover={{ y: -3 }}
-                href="#" 
-                className="text-gray-500 hover:text-primary transition-colors"
-              >
+              <motion.a whileHover={{ y: -3 }} href="#" className={`${subTextColor} hover:text-primary transition-colors`}>
                 <FaFacebook className="text-xl" />
               </motion.a>
-              <motion.a 
-                whileHover={{ y: -3 }}
-                href="#" 
-                className="text-gray-500 hover:text-primary transition-colors"
-              >
+              <motion.a whileHover={{ y: -3 }} href="#" className={`${subTextColor} hover:text-primary transition-colors`}>
                 <FaTwitter className="text-xl" />
               </motion.a>
-              <motion.a 
-                whileHover={{ y: -3 }}
-                href="#" 
-                className="text-gray-500 hover:text-primary transition-colors"
-              >
+              <motion.a whileHover={{ y: -3 }} href="#" className={`${subTextColor} hover:text-primary transition-colors`}>
                 <FaInstagram className="text-xl" />
               </motion.a>
             </div>
@@ -55,23 +52,13 @@ const Footer = () => {
             transition={{ duration: 0.5, delay: 0.1 }}
             viewport={{ once: true }}
           >
-            <h3 className="text-lg font-semibold text-gray-900 mb-4 border-b border-gray-200 pb-2">Quick Links</h3>
+            <h3 className={`text-lg font-semibold mb-4 border-b pb-2 ${textColor} border-gray-300`}>Quick Links</h3>
             <ul className="space-y-3">
-              <motion.li whileHover={{ x: 5 }}>
-                <Link to="/" className="text-gray-600 hover:text-primary transition-colors">Home</Link>
-              </motion.li>
-              <motion.li whileHover={{ x: 5 }}>
-                <Link to="/pets" className="text-gray-600 hover:text-primary transition-colors">Pet Listings</Link>
-              </motion.li>
-              <motion.li whileHover={{ x: 5 }}>
-                <a href="#" className="text-gray-600 hover:text-primary transition-colors">Adoption Process</a>
-              </motion.li>
-              <motion.li whileHover={{ x: 5 }}>
-                <a href="#" className="text-gray-600 hover:text-primary transition-colors">Success Stories</a>
-              </motion.li>
-              <motion.li whileHover={{ x: 5 }}>
-                <Link to="/alldonationcampaign" className="text-gray-600 hover:text-primary transition-colors">Donate</Link>
-              </motion.li>
+              <motion.li whileHover={{ x: 5 }}><Link to="/" className={`${subTextColor} hover:text-primary transition-colors`}>Home</Link></motion.li>
+              <motion.li whileHover={{ x: 5 }}><Link to="/pets" className={`${subTextColor} hover:text-primary transition-colors`}>Pet Listings</Link></motion.li>
+              <motion.li whileHover={{ x: 5 }}><a href="#" className={`${subTextColor} hover:text-primary transition-colors`}>Adoption Process</a></motion.li>
+              <motion.li whileHover={{ x: 5 }}><a href="#" className={`${subTextColor} hover:text-primary transition-colors`}>Success Stories</a></motion.li>
+              <motion.li whileHover={{ x: 5 }}><Link to="/alldonationcampaign" className={`${subTextColor} hover:text-primary transition-colors`}>Donate</Link></motion.li>
             </ul>
           </motion.div>
 
@@ -82,8 +69,8 @@ const Footer = () => {
             transition={{ duration: 0.5, delay: 0.2 }}
             viewport={{ once: true }}
           >
-            <h3 className="text-lg font-semibold text-gray-900 mb-4 border-b border-gray-200 pb-2">Contact Us</h3>
-            <ul className="space-y-3 text-gray-600">
+            <h3 className={`text-lg font-semibold mb-4 border-b pb-2 ${textColor} border-gray-300`}>Contact Us</h3>
+            <ul className={`space-y-3 ${subTextColor}`}>
               <li className="flex items-start">
                 <FaMapMarkerAlt className="mt-1 mr-3 text-primary" />
                 <span>123 Pet Avenue, San Francisco, CA 94110</span>
@@ -106,15 +93,13 @@ const Footer = () => {
             transition={{ duration: 0.5, delay: 0.3 }}
             viewport={{ once: true }}
           >
-            <h3 className="text-lg font-semibold text-gray-900 mb-4 border-b border-gray-200 pb-2">Newsletter</h3>
-            <p className="text-gray-600 mb-4">
-              Subscribe to get updates on new pets, adoption tips, and special events.
-            </p>
+            <h3 className={`text-lg font-semibold mb-4 border-b pb-2 ${textColor} border-gray-300`}>Newsletter</h3>
+            <p className={`${subTextColor} mb-4`}>Subscribe to get updates on new pets, adoption tips, and special events.</p>
             <form className="flex flex-col space-y-3">
               <input 
                 type="email" 
                 placeholder="Your email address" 
-                className="px-4 py-2 rounded border border-gray-300 focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent"
+                className={`px-4 py-2 rounded border focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent ${isDarkMode ? 'bg-gray-800 border-gray-700 text-gray-100' : 'bg-white border-gray-300 text-gray-800'}`}
                 required
               />
               <motion.button
@@ -135,15 +120,15 @@ const Footer = () => {
           whileInView={{ opacity: 1 }}
           transition={{ duration: 0.5 }}
           viewport={{ once: true }}
-          className="border-t border-gray-200 pt-8 flex flex-col md:flex-row justify-between items-center"
+          className={`pt-8 flex flex-col md:flex-row justify-between items-center border-t ${borderColor}`}
         >
-          <p className="text-gray-500 text-sm mb-4 md:mb-0">
+          <p className={`${subTextColor} text-sm mb-4 md:mb-0`}>
             © {new Date().getFullYear()} Pawfect Homes. All rights reserved.
           </p>
           <div className="flex space-x-6">
-            <a href="#" className="text-gray-500 hover:text-primary text-sm transition-colors">Privacy Policy</a>
-            <a href="#" className="text-gray-500 hover:text-primary text-sm transition-colors">Terms of Service</a>
-            <a href="#" className="text-gray-500 hover:text-primary text-sm transition-colors">FAQ</a>
+            <a href="#" className={`${subTextColor} hover:text-primary text-sm transition-colors`}>Privacy Policy</a>
+            <a href="#" className={`${subTextColor} hover:text-primary text-sm transition-colors`}>Terms of Service</a>
+            <a href="#" className={`${subTextColor} hover:text-primary text-sm transition-colors`}>FAQ</a>
           </div>
         </motion.div>
       </div>
