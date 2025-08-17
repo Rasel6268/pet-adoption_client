@@ -26,6 +26,8 @@ import EditCampaign from "../pages/EditCampaign";
 import UpdatePet from "../pages/UpdatePet";
 import AllDonationCampaign from "../pages/admin/AllDonationCampaign";
 import PrivateRoute from "./PrivateRoute";
+import ProfilePage from "../pages/ProfilePage";
+import EditProfilePage from "../pages/EditProfilePage";
 
 const axiosSecure = UseAxiosSecure()
 export const router = createBrowserRouter([{
@@ -130,6 +132,14 @@ export const router = createBrowserRouter([{
         {
             path:'/dashboard/allDonationCampaign',
             element:<AdminRoute><AllDonationCampaign></AllDonationCampaign></AdminRoute>
+        },
+        {
+            path:'/dashboard/profile',
+            element: <PrivateRoute><ProfilePage></ProfilePage></PrivateRoute>
+        },
+        {
+            path:'/dashboard/profile_edit',
+            element:<EditProfilePage></EditProfilePage>
         }
     ]
 }

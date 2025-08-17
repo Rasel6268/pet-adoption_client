@@ -1,6 +1,7 @@
 import React from 'react';
 import { motion } from 'framer-motion';
 import { FaFacebook, FaTwitter, FaInstagram, FaPaw, FaPhone, FaEnvelope, FaMapMarkerAlt } from 'react-icons/fa';
+import { Link } from 'react-router';
 
 const Footer = () => {
   return (
@@ -57,10 +58,10 @@ const Footer = () => {
             <h3 className="text-lg font-semibold text-gray-900 mb-4 border-b border-gray-200 pb-2">Quick Links</h3>
             <ul className="space-y-3">
               <motion.li whileHover={{ x: 5 }}>
-                <a href="#" className="text-gray-600 hover:text-primary transition-colors">Home</a>
+                <Link to="/" className="text-gray-600 hover:text-primary transition-colors">Home</Link>
               </motion.li>
               <motion.li whileHover={{ x: 5 }}>
-                <a href="#" className="text-gray-600 hover:text-primary transition-colors">Pet Listings</a>
+                <Link to="/pets" className="text-gray-600 hover:text-primary transition-colors">Pet Listings</Link>
               </motion.li>
               <motion.li whileHover={{ x: 5 }}>
                 <a href="#" className="text-gray-600 hover:text-primary transition-colors">Adoption Process</a>
@@ -69,7 +70,7 @@ const Footer = () => {
                 <a href="#" className="text-gray-600 hover:text-primary transition-colors">Success Stories</a>
               </motion.li>
               <motion.li whileHover={{ x: 5 }}>
-                <a href="#" className="text-gray-600 hover:text-primary transition-colors">Donate</a>
+                <Link to="/alldonationcampaign" className="text-gray-600 hover:text-primary transition-colors">Donate</Link>
               </motion.li>
             </ul>
           </motion.div>

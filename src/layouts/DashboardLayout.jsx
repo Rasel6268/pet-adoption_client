@@ -17,12 +17,20 @@ import {
   FiDollarSign,
 } from "react-icons/fi";
 import { FaAngleDown, FaAngleUp } from "react-icons/fa";
+
 import useUserRole from "../hooks/useUserRole";
+import { useAuth } from "../hooks/UseAuth";
 
 const DashboardLayout = () => {
   const [openDropdowns, setOpenDropdowns] = useState({});
   const { userRole, isLoading } = useUserRole();
   const role = userRole?.role;
+  const {user} = useAuth()
+  
+
+
+
+  
 
   // Show loader until role is fetched
   if (isLoading) {
@@ -160,7 +168,7 @@ const DashboardLayout = () => {
                 >
                   <div className="avatar placeholder">
                     <div className="bg-gradient-to-r from-indigo-500 to-purple-600 text-white rounded-full w-9 h-9 flex items-center justify-center">
-                      <span className="text-sm font-medium">U</span>
+                     <img src={user?.photoURL} alt="" />
                     </div>
                   </div>
                   <span className="hidden md:inline-block text-sm font-medium capitalize">
@@ -174,7 +182,7 @@ const DashboardLayout = () => {
                   <li>
                     <a className="text-sm hover:bg-gray-50">
                       <FiUser className="mr-2 text-gray-500" />
-                      <span>Profile</span>
+                      <Link to="/dashboard/profile">Profile</Link>
                     </a>
                   </li>
                   <li>

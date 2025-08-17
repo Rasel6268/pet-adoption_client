@@ -2,6 +2,7 @@ import React from 'react';
 import { motion } from 'framer-motion';
 import { FaPaw, FaUsers, FaDog, FaCat, FaHome, FaCalendarAlt, FaDonate } from 'react-icons/fa';
 import { IoMdPaw } from 'react-icons/io';
+import Chart from './Chart';
 
 const AdminStats = () => {
   // Sample data - replace with real API data
@@ -127,6 +128,9 @@ const AdminStats = () => {
           </motion.div>
         ))}
       </motion.div>
+      <div className='mt-8'>
+        <Chart></Chart>
+      </div>
 
       {/* Additional Metrics Section */}
       <div className="mt-12 grid grid-cols-1 lg:grid-cols-3 gap-6">
